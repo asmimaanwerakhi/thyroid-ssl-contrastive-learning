@@ -1,0 +1,23 @@
+Title: 
+Self-Supervised Contrastive Learning for Label-Efficient and Explainable Multiclass Thyroid Disorder Classification: A Multicenter Study
+
+
+
+
+
+1. Machine Learning (ML) — 4 Papers
+No.	Research paper	Year	Main technique
+1	Analysis and Interpretability of Machine Learning Models to Classify Thyroid Disease	2024	ML + Interpretability
+2	Advancing Thyroid Care: An Accurate Trustworthy Diagnostics System with Interpretable AI and Hybrid Machine Learning Techniques	2024	Hybrid ML + SHAP
+3	A Transparent AI-Driven Multiclass Decision Support System for Thyroid Risk Prediction Using Machine Learning and Deep Learning Approaches	2025	ML + XAI
+4	Explainable Machine Learning With Hybrid Feature Selection for Thyroid Disease Classification: A Case Study in Bangladesh	2026	CatBoost + Ensemble + SHAP
+
+2. Deep Learning (DL) — 4 Papers
+No.	Research paper	Year	Main technique
+1	Thyroid Ultrasound Diagnosis Improvement via Multi-View Self-Supervised Learning and Two-Stage Pre-Training	2024	Self-Supervised Learning
+2	Classification for Thyroid Nodule Using ViT with Contrastive Learning in Ultrasound Images	2023	Vision Transformer + Contrastive Learning
+3	Ensemble Deep Learning Model for Multicenter Classification of Thyroid Nodules on Ultrasound Images	2020	Ensemble CNN + Multicenter
+4	Thyroid Ultrasound Image Classification using Deep Learning	—	CNN-based classification
+
+
+
