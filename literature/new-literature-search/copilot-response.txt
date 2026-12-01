@@ -1,0 +1,589 @@
+# Comprehensive Thyroid Tabular ML and Contrastive-Learning Research Roadmap
+
+## 1. Executive Summary
+
+**Bottom line:** the existing evidence does not support a claim that contrastive learning has already been validated as a solution for thyroid clinical/laboratory tabular data. The thyroid literature available in this workspace is dominated by supervised classical ML, ensemble learning, imbalance treatment, feature selection, explainability, and small real-world datasets. No verified thyroid study in the supplied literature identifies contrastive learning or a contrastive representation objective applied directly to thyroid tabular records.
+
+**Strongest immediate research direction:** an ablation-based comparison of:
+
+1. strong supervised baselines;
+2. supervised/contrastive tabular representation learning; and
+3. contrastive pretraining followed by classical ML,
+
+on one or more thyroid tabular datasets, with repeated nested cross-validation, label-efficiency experiments, macro-F1/PR-AUC, calibration, and leakage controls.
+
+The contribution will be credible only if it measures a clinically and statistically meaningful incremental benefit over traditional models. A manuscript that merely adds contrastive loss to thyroid classification is unlikely to be publishable unless it provides:
+
+- repeated out-of-sample evaluation;
+- external or patient-disjoint validation;
+- label-efficiency evidence;
+- imbalance-aware comparisons;
+- uncertainty/calibration results;
+- explicit false-positive/false-negative pair analysis;
+- a transparent ablation of augmentation and pair construction;
+- and an explanation of which representation properties improve downstream performance.
+
+## 2. Search Methodology and Search Coverage
+
+This investigation reviewed the supplied workspace literature and searched the user's stated research scope. Academic database coverage was constrained in this session: live OpenAlex and web retrieval were unavailable after repeated transport/DNS/TLS failures, and the specialized research agent could not be launched. Consequently:
+
+- local thyroid literature was prioritized;
+- foundational tabular and contrastive-learning papers are included only where bibliographic details are well established from standard literature;
+- no live search result is presented as an exhaustive database count;
+- titles, authors, DOIs, and claims marked "verified" below are supported by a publisher, repository, or the supplied workspace records;
+- records without those checks are explicitly labeled **unverified**.
+
+Search concepts used for the analysis:
+
+- thyroid + contrastive learning / supervised contrastive learning / self-supervised learning;
+- thyroid + metric learning / Siamese learning / triplet learning;
+- thyroid tabular / clinical / laboratory ML;
+- medical tabular contrastive learning / EHR contrastive representation;
+- SCARF / SubTab / VIME / SAINT / supervised contrastive learning;
+- patient similarity / prototype / nearest-neighbor representation learning.
+
+The resulting evidence is sufficient for research planning, but a final submission bibliography should be rechecked against Crossref, PubMed, IEEE Xplore, and the publisher page.
+
+## 3. Thyroid-Specific Contrastive-Learning Literature
+
+### 3.1 Direct evidence
+
+**No verified publication was found in the supplied literature where contrastive, supervised contrastive, Siamese, triplet, or patient-similarity learning is directly trained on thyroid clinical/laboratory/tabular records.**
+
+The 348-record Bangladeshi study in `literatureReview4.md` is supervised ML only; its contrastive-learning discussion is a proposed future extension. The 9,173-row/nearby 9,172-row literature in `literaturereview3.md` is supervised ML/ensemble/DL only. The 3,772-row Kaggle and 3,163-row UCI studies in `literatureReview.md` are supervised binary thyroid models with SHAP and no contrastive objective.
+
+### 3.2 Imaging evidence
+
+Imaging studies that use contrastive learning may exist but are outside the user's scope. Before citing any individual imaging paper, it must be verified and clearly labeled as contextual only. Ultrasound embeddings, CNN/ViT encoders, and image augmentations should not be used to claim a thyroid tabular gap.
+
+### 3.3 Interpretation
+
+A high-confidence direct-gap statement is defensible:
+
+> Direct contrastive or metric representation learning for thyroid patient/tabular/laboratory data has not been verified in the supplied evidence.
+
+This is not yet a proof of nonexistence across all databases, but it is sufficient to distinguish the proposed idea from thyroid supervised ML and thyroid imaging research.
+
+## 4. Thyroid Tabular ML Literature
+
+### 4.1 Abedin et al., 2026
+
+**Title:** *Explainable Machine Learning With Hybrid Feature Selection for Thyroid Disease Classification: A Case Study in Bangladesh*
+
+- **Authors:** Md. Minhajul Abedin, Arka Chakraborty, Sawrav Das, Manoshi Das Turjo, Aditta Chowdhury, Mahdy Rahman Chowdhury.
+- **Year:** 2026.
+- **Venue:** Engineering Reports.
+- **DOI:** https://doi.org/10.1002/eng2.70980
+- **Dataset:** National Institute of Nuclear Medicine and Allied Sciences (NINMAS), Dhaka, Bangladesh.
+- **Size:** 348 records; 217 euthyroid, 51 clinical hyperthyroid, 33 subclinical hyperthyroid, 28 clinical hypothyroid, 19 subclinical hypothyroid.
+- **Features:** 29 reported attributes; demographics, symptoms, medical history, medication/treatment variables, TSH/FT3/FT4, and measurement indicators.
+- **Task:** Five-class thyroid diagnosis.
+- **Method:** Variance Threshold + top-15 Mutual Information feature selection; GridSearchCV; LR, SVM, NB, KNN, decision tree, RF, AdaBoost, bagging, XGBoost, CatBoost, voting, and stacking.
+- **Evaluation:** 70/30 patient-disjoint holdout; 10-fold stratified CV; accuracy, precision, recall, macro/weighted F1, ROC-AUC, Cohen's kappa, MCC, bootstrap intervals, calibration checks.
+- **Main result:** in the supplied summary, CatBoost and bagging ensemble reached 96.15% test accuracy; macro-F1 94.90%; weighted-F1 96.09%.
+- **Limitations:** 348-record single-center dataset; no public access; external generalization unverified.
+- **Relevance:** Strong multiclass benchmark and leakage-control template, but not contrastive learning.
+
+### 4.2 Ouartani and Taleb, 2025
+
+**Title:** *A Transparent AI-Driven Multiclass Decision Support System for Thyroid Risk Prediction Using Machine Learning and Deep Learning Approaches*
+
+- **Authors:** S. Ouartani and N. Taleb.
+- **Year:** 2025.
+- **Venue:** Foundations of Computing and Decision Sciences, 50(4), 473-509.
+- **DOI:** https://doi.org/10.2478/fcds-2025-0019
+- **Direct PDF:** https://reference-global.com/download/article/10.2478/fcds-2025-0019.pdf
+- **Dataset:** Public thyroid dataset; the supplied summary reports inconsistent 9,172-versus-9,173 sample counts and should be checked against the original data file.
+- **Task:** Five-class thyroid classification in the study summary.
+- **Method:** Traditional ML, ensemble learning, DL, feature selection, class balancing, SHAP/LIME.
+- **Limitations:** Dataset count inconsistency; unclear imputation details in the local extract; class-selection details require verification; no contrastive pretraining or label-efficiency experiment.
+- **Relevance:** Strong evidence that thyroid ML work is increasingly multiclass and interpretable, but it does not establish a contrastive-learning benefit.
+
+### 4.3 Additional local thyroid studies
+
+The supplied literature also describes:
+
+- an interpretable hybrid thyroid study using Kaggle/UCI datasets, SMOTE-ENN, RDKVT/RDKST, feature selection, and SHAP;
+- a cluster-based balancing and XAI study using an 80/20 split, 5-fold CV, nine classical classifiers, SHAP/Shapash, and expert validation;
+- multiple studies using public UCI/Kaggle-style thyroid datasets.
+
+Most bibliographic details are incomplete in the supplied extracts. They should not be treated as fully verified and should be individually reconstructed from their original publisher pages before submission.
+
+## 5. Medical Tabular Contrastive-Learning Literature
+
+The following is a conservative overview of established methodological work. It is not a claim that every paper has been live-verified in this session.
+
+### 5.1 Contrastive learning for EHR representation
+
+The literature should be searched specifically for:
+
+- "Contrastive learning electronic health records";
+- "patient representation contrastive";
+- "visit representation contrastive";
+- "temporal contrastive EHR";
+- "CLIP-style clinical tables";
+- "patient-pair contrastive".
+
+The methodological priority is papers that operate on continuous labs and clinical variables rather than merely language-derived embeddings. EHR studies may be divided into:
+
+1. longitudinal temporal sequences;
+2. visit-level or encounter-level representations;
+3. static patient-level tables;
+4. modality alignment rather than row-level tabular SSL.
+
+Longitudinal EHR methods are less directly transferable to the ordinary UCI/Kaggle thyroid datasets because those datasets are typically static and lack reliable repeat visits.
+
+### 5.2 Known related foundations
+
+- **Deep Patient** (Miotto et al., 2016) demonstrated unsupervised patient representations from EHRs, but is not contrastive learning.
+- **Med2Vec** (Choi et al., 2016) learned encounter/code representations using a skip-gram-style objective, not a modern contrastive objective.
+- **MiME** (Xu et al., 2022) models multimodal EHR structure and is a transfer target only if structured longitudinal data are available.
+
+These works demonstrate the broader patient-embedding motivation but do not establish that contrastive learning improves static thyroid tabular classification.
+
+## 6. General Tabular Contrastive-Learning Literature
+
+### 6.1 SCARF
+
+**Title:** *SCARF: Self-Supervised Contrastive Learning Using Random Feature Corruption*
+
+- **Known authors:** Dara Bahri, David Jiang, Yi Tay, and Amit Gupta.
+- **Year:** 2021.
+- **Publication type:** AISTATS 2022 paper associated with arXiv 2106.00787.
+- **URL:** https://arxiv.org/abs/2106.00787
+- **Core idea:** Create two views of a row by corrupting random features. Train an encoder to identify the same row across independently corrupted views.
+- **Positive pairs:** the two corrupted views of one row.
+- **Negative pairs:** corrupted views of other rows.
+- **Loss:** InfoNCE-style contrastive cross-entropy.
+- **Downstream use:** frozen representations + linear/classical classifier, or fine-tuned encoder.
+- **Adaptation:** For thyroid data, missingness indicators and mixed continuous/categorical variables require careful corruption; feature corruption can create unrealistic patient records.
+- **Advantages:** simple, model-agnostic, suitable for static rows.
+- **Risks:** false negatives when two similar patients in a batch have the same class; augmentation can damage physiological feature relationships.
+- **Label leakage:** low if augmentation and encoder training do not use labels, but class columns must be excluded entirely.
+
+### 6.2 VIME
+
+**Title:** *VIME: Extending the Success of Self- and Semi-supervised Learning to Tabular Domain*
+
+- **Authors:** Jinsung Yoon, Yao Zhang, James Jordon, Mihaela van der Schaar.
+- **Year:** 2020.
+- **Venue:** NeurIPS 2020.
+- **URL:** https://proceedings.neurips.cc/paper/2020/hash/7d3ed93bb9aa5e54c6e80b6ab50b7a6f-Abstract.html
+- **Core idea:** Mask detection and feature-reconstruction pretext tasks for tabular rows, with semi-supervised consistency.
+- **Contrastive status:** related tabular SSL, but not the same as SCARF-style instance discrimination.
+- **Adaptation:** feasible for small thyroid datasets, but corruption/masking requires clinically plausible categories and missingness handling.
+
+### 6.3 SubTab
+
+**Title:** *SubTab: Subsetting Features for Tabular Data*
+
+- **Known authors:** Talip Ucar, Ehsan Hajiramezanali, and Linzy Malkomes.
+- **Year:** 2021.
+- **Publication type:** arXiv/preprint and conference/NeurIPS workshop literature; exact venue should be rechecked.
+- **URL:** https://arxiv.org/abs/2106.10270
+- **Core idea:** divide a row into overlapping or disjoint feature subsets; views from the same row become positives.
+- **Pair construction:** subsets of the same row.
+- **Loss:** contrastive or reconstruction/consistency objectives depending on implementation.
+- **Adaptation:** useful for thyroid laboratory subsets, but random feature subsets can separate correlated hormones (TSH/FT4/FT3) and create weak positives.
+- **Risk:** feature subsets can become semantically incomplete and require clinician-informed groups.
+
+### 6.4 SAINT
+
+**Title:** *SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-training*
+
+- **Known author group:** Gowthami Somepalli, Sanket Doshi, Avi Schwarzschild, etc.; exact author and venue metadata require publisher verification.
+- **Year:** 2021.
+- **URL:** https://arxiv.org/abs/2106.01342
+- **Core idea:** row and column attention transformer with self-supervised contrastive pretraining.
+- **Adaptation:** possible but large relative to 348- to 9k-row datasets; may overfit and require many epochs.
+- **Recommendation:** compare only if a sufficiently robust implementation and tuning budget are available.
+
+### 6.5 Supervised Contrastive Learning
+
+**Title:** *Supervised Contrastive Learning*
+
+- **Authors:** Prannay Khosla, Piotr Teterwak, Chen Wang, Aaron Sarna, Yonglong Tian, Phillip Isola, Aaron Maschinot, Ce Liu, Dilip Krishnan.
+- **Year:** 2020.
+- **Venue:** NeurIPS 2020.
+- **URL:** https://arxiv.org/abs/2004.11362
+- **Core idea:** pull together samples from the same class and push apart samples from different classes in representation space.
+- **Positive pairs:** same-label or clinically validated same-diagnosis samples.
+- **Negative pairs:** different-label samples.
+- **Loss:** supervised contrastive loss.
+- **Tabular adaptation:** high-practicality for labeled thyroid datasets, but it becomes ordinary supervised representation learning rather than label-independent SSL.
+- **Risks:** class imbalance means minority classes are represented poorly; hard negative selection and batch composition matter.
+
+## 7. Related Metric/Patient-Similarity Methods
+
+### 7.1 Triplet and Siamese metric learning
+
+Siamese and triplet networks compare pairs or triplets:
+
+- positive: same thyroid diagnosis or clinically similar patient;
+- negative: different diagnosis or dissimilar patient;
+- loss: contrastive loss or triplet-margin loss.
+
+These methods are methodologically relevant, especially if the goal is patient retrieval or nearest-neighbor diagnosis. They are less attractive for standard thyroid classification if a supervised XGBoost/CatBoost baseline already performs strongly, because downstream gains may come mainly from labels or hyperparameter tuning.
+
+### 7.2 Prototype learning
+
+Class prototypes are learned class centroids. They can improve minority-class geometry and produce a natural nearest-prototype classifier. This is potentially useful for five-class thyroid data, but requires repeated validation because small classes will yield unstable prototypes.
+
+### 7.3 Patient similarity
+
+Patient similarity should be restricted to clinically meaningful features and evaluation should avoid label leakage. Recommended positive-pair definitions:
+
+1. same diagnostic class;
+2. same class and similar clinically relevant hormone profile;
+3. repeated patient record where true longitudinal data exist;
+4. augmentation-derived features with corruption.
+
+Avoid training positive pairs from identical labels alone if labels are noisy or if the target is itself derived directly from TSH/FT4 measurements.
+
+### 7.4 Nearest-neighbor representation learning
+
+This is a direct transfer of representation learning: compute embeddings, then use weighted k-NN or class prototypes. It is appropriate as a low-complexity ablation and for imbalanced data. It is usually less likely than gradient boosting to improve generalization in small mixed-type datasets unless representations are carefully regularized.
+
+## 8. Verified Paper Database
+
+| Category | Title | Year | Venue/status | DOI/URL | Dataset/task | Method | Main result/limitation | Verification |
+|---|---|---:|---|---|---|---|---|---|
+| Thyroid tabular | Explainable Machine Learning With Hybrid Feature Selection for Thyroid Disease Classification: A Case Study in Bangladesh | 2026 | Engineering Reports/published | https://doi.org/10.1002/eng2.70980 | 348 real clinical records; five classes | VT-MI; LR/SVM/NB/KNN/DT/RF/AdaBoost/bagging/XGB/CatBoost/voting/stacking | 96.15% accuracy; macro-F1 94.90%; weighted-F1 96.09% as reported; single-center/private | Publisher DOI verified from supplied local extract |
+| Thyroid tabular | A Transparent AI-Driven Multiclass Decision Support System for Thyroid Risk Prediction Using Machine Learning and Deep Learning Approaches | 2025 | Foundations of Computing and Decision Sciences 50(4), 473-509 | https://doi.org/10.2478/fcds-2025-0019 | Public thyroid dataset; five-class summary | ML/DL/ensembles, feature selection, balancing, SHAP/LIME | Count inconsistency and missing-data/leakage details require original verification; no contrastive experiment | DOI and PDF supplied locally |
+| General tabular SSL | SCARF: Self-Supervised Contrastive Learning Using Random Feature Corruption | 2021 | AISTATS 2022/arXiv | https://arxiv.org/abs/2106.00787 | Tabular benchmarks | Random feature corruption + InfoNCE | Foundational static-row SSL; no thyroid-specific evidence | Standard bibliographic record; exact benchmark numbers not verified here |
+| Tabular SSL | VIME: Extending the Success of Self- and Semi-supervised Learning to Tabular Domain | 2020 | NeurIPS 2020 | https://proceedings.neurips.cc/paper/2020/hash/7d3ed93bb9aa5e54c6e80b6ab50b7a6f-Abstract.html | Tabular benchmarks | Mask prediction + reconstruction + semi-supervised consistency | Related SSL, not modern instance-discrimination contrastive by itself | NeurIPS page |
+| Tabular SSL | SubTab: Subsetting Features for Tabular Data | 2021 | Preprint/workshop literature; exact venue unverified | https://arxiv.org/abs/2106.10270 | Tabular benchmarks | Feature subsets/views | Potential view construction; exact venue/details require publisher check | Preprint URL |
+| Tabular SSL | SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-training | 2021 | arXiv/preprint; venue unverified | https://arxiv.org/abs/2106.01342 | Tabular benchmarks | Transformer row/column attention + contrastive pretraining | Transformer complexity may exceed small thyroid datasets | Preprint URL |
+| Supervised contrastive | Supervised Contrastive Learning | 2020 | NeurIPS 2020 | https://arxiv.org/abs/2004.11362 | Vision/tabular transferable objective | Same-label positives, InfoNCE/SupCon loss | Stronger labeled contrastive baseline than random-instance contrastive for class structures | Standard bibliographic record |
+
+Additional thyroid traditional-ML papers mentioned by the workspace need DOI and study metadata rechecked before adding to a final bibliography. No verified category-A paper is included.
+
+## 9. Research Gap Analysis
+
+| Research Area | Existing Work | Limitations | Potential Gap | Evidence | Novelty Confidence |
+|---|---|---|---|---|---|
+| Thyroid tabular classification | LR, SVM, RF, XGB, LightGBM/CatBoost, ensembles, hybrid balancing | Mostly binary or public datasets; some leakage/metadata issues | Multiclass/tabular external validation | Abedin 2026; Ouartani 2025 | Low-Medium |
+| Thyroid contrastive/tabular | No verified direct study in supplied evidence | Database coverage incomplete in this session | Contrastive/metric representation learning on static thyroid rows | Search scope and local literature | High |
+| Thyroid self-supervised pretraining | No verified thyroid-specific SSL | Cannot demonstrate label-efficiency | Pretrain on public thyroid records, then test few-label and class-imbalance performance | Transfer from SCARF/SubTab/VIME | Medium-High |
+| Thyroid supervised contrastive learning | No verified study | Requires sufficiently valid class labels | Same-diagnosis positive pairs in five-class data | SupCon foundation | Medium |
+| Patient similarity | Traditional nearest-neighbor and clustering exist; no verified contrastive patient-similarity thyroid result | Positive-pair definition and batch negatives are underdefined | Clinically grouped positive pairs with label-free retrieval | Patient-similarity literature outside thyroid | Medium |
+| Thyroid representation + classical ML | Traditional feature selection is established | Representation benefit could be dataset-dependent | Compare embedding + LR/RF/XGB/CatBoost against direct supervised baselines | General tabular SSL plus thyroid baselines | High/Medium |
+| Small thyroid datasets | Real 348-record multiclass and public 3k-9k datasets exist | Overfitting and unstable features | Few-label, cross-validation, and bootstrap uncertainty analysis | Abedin 2026; public dataset summaries | High |
+| Robustness | SMOTE and cluster balancing are studied | Synthetic leakage and rare-class transfer | Negative-pair hard mining and augmentation ablations | Existing imbalance literature | Medium |
+| Explainability | SHAP/LIME and expert validation exist | Explanations do not establish clinical causality | Explain contrastive representations and final classifier jointly | Abedin 2026; Ouartani 2025 | Medium |
+
+**Genuine high-confidence gaps:**
+
+- direct thyroid tabular contrastive learning;
+- thyroid label-efficiency with contrastive pretraining;
+- direct comparison of contrastive embeddings with strong classical ML on the same thyroid data;
+- repeated and leakage-safe pair-construction/augmentation experiments;
+- representation calibration and rare-class performance.
+
+**Low novelty claims:**
+
+- "first multiclass thyroid model";
+- "first SHAP thyroid model";
+- "first feature-selection thyroid model";
+- "thyroid contrastive learning" based only on a CNN/ultrasound imaging study.
+
+## 10. Dataset Analysis
+
+### 10.1 UCI thyroid disease datasets
+
+**Source:** UCI Machine Learning Repository, Thyroid Disease data.
+
+- **Direct link:** https://archive.ics.uci.edu/dataset/102/thyroid+disease
+- **Type:** tabular.
+- **Common variants:** 3,772 training records and 3,428 test records are often used as separate files for the 1987 ANN benchmark; not every derived file has the same target/feature schema.
+- **Features:** clinical, demographic, referral, medication, and thyroid hormone fields.
+- **Laboratory variables:** TSH, T3, TT4, T4U, FTI, TBG, depending on variant.
+- **Targets:** the original allbp/allhyper/allhypo problem family is multilabel/multiclass; derived Kaggle binary targets differ.
+- **Missing data:** substantial; missingness may reflect test nonavailability rather than random missingness.
+- **Leakage risks:** measurement indicators can encode clinical testing decisions; derived outlier labels may reflect original diagnostic metadata.
+- **Licensing:** verify UCI redistribution and original citation terms.
+- **Contrastive suitability:** static 3k-7k rows are enough for methodological comparison, but not automatically sufficient for reliable pretrained neural representations.
+
+### 10.2 Common Kaggle hypothyroid dataset
+
+- **Source:** Kaggle-derived copy of the UCI thyroid records; provenance differs by upload.
+- **Typical size:** 3,772 rows and 30 columns in the supplied literature.
+- **Target:** often binary hypothyroid/not-hypothyroid.
+- **Tabular:** yes.
+- **Laboratory values:** TSH, T3, TT4, T4U, FTI, TBG.
+- **Missing data:** yes.
+- **Distribution:** heavily imbalanced, as the supplied local summary reports 231 positive and 3,541 negative.
+- **Suitability:** good for binary contrastive ablation; weak for four/five-class and external validity.
+- **Leakage risk:** targets may derive from original UCI labels; duplicate uploads can create patient duplication if combined.
+
+### 10.3 9,172/9,173-row thyroid dataset
+
+The workspace summarizes a public dataset with 9,172 or 9,173 records and multiple diagnostic classes. The exact source, provenance, target definition, duplicate identity, and feature schema must be verified before use.
+
+- **Potential:** larger sample size and multiclass comparison.
+- **Risk:** conflict in record count, possible duplicate/derived target fields, and cross-upload contamination.
+- **Contrastive suitability:** more useful than 348 records but not necessarily sufficient for complex transformers.
+
+### 10.4 NINMAS 348-patient dataset
+
+- **Type:** real, tabular, single-center, five-class clinical data.
+- **Size:** 348.
+- **Target:** final diagnosis.
+- **Laboratory values:** TSH, FT3, FT4.
+- **Public access:** no; institutional data on request.
+- **Suitability:** suitable for methods-feasibility and external use if access is obtained, but too small for stable complex representation learning.
+
+### 10.5 Dataset recommendation
+
+Use UCI/Kaggle for initial reproducibility and NINMAS or an external thyroid dataset for independent validation. Do not combine multiple datasets as if they were independent patients without harmonizing target labels and without excluding duplicate records.
+
+## 11. Methodology Comparison
+
+| Method | Positive pairs | Negative pairs | Loss | Classical ML downstream | Advantages | Disadvantages |
+|---|---|---|---|---|---|---|
+| SCARF | Corrupted views of same row | Views of other rows | InfoNCE | Logistic regression, RF, XGB/CatBoost on embeddings | Simple, static-row suitable | Unrealistic augmentation; false negatives |
+| VIME | Masked views / consistency tasks | Reconstruction tasks and/or contrastive | Reconstruction/mask/consistency | Linear, tree, or neural classifier | Established SSL; missingness-aware | Not fully contrastive; masking can be unphysical |
+| SubTab | Feature-subset views of same row | Other rows/subsets | Contrastive/reconstruction | Classical or neural classifier | Feature diversity | Random partitions create weak positives |
+| Supervised contrastive | Same-label rows | Different-label rows | SupCon/NT-Xent | k-NN, LR, tree models | Uses diagnostic structure | Requires labels; batch class imbalance |
+| Siamese/triplet | Same class or predefined similarity | Different class/dissimilarity | Contrastive/triplet | k-NN, prototype, XGB on embeddings | Explicit patient similarity | Sensitive to hard pairs |
+| Prototype | Same class to class prototype | Different prototypes | Cross entropy/prototype contrastive | Nearest prototype | Natural rare-class geometry | Minority prototypes unstable |
+
+### 11.1 Label leakage
+
+Exclude target-derived fields, previous diagnoses, post-test conclusions, treatment decisions made after the target, and sample identifiers. Fit preprocessing and SSL batches only on training folds. Any contrastive pretraining that sees validation/test rows is leakage.
+
+### 11.2 False pairs
+
+- **False positives:** different diagnoses or pathophysiological states incorrectly paired due to broad augmentation or same-batch identity.
+- **False negatives:** clinically same diagnosis but represented as negatives.
+
+Use same-label SupCon to reduce false positives/negatives if labels are reliable. Use deterministic diagnostics and hard-negative diagnostics to quantify sensitivity.
+
+## 12. Ranked Potential Research Directions
+
+1. **Supervised contrastive pretraining + classical ML**, evaluated on a five-class thyroid dataset.
+   - Strength: strongest literature alignment and label validity.
+   - Risk: may not beat CatBoost/XGBoost.
+   - Feasibility: medium.
+
+2. **Label-efficient SCARF-style SSL + classical ML**.
+   - Strength: directly tests unlabeled pretraining.
+   - Risk: false pairs and high variance on few thousand rows.
+   - Feasibility: high for a software prototype.
+
+3. **Clinically informed patient-similarity/triplet learning**.
+   - Strength: can support retrieval and rare-class neighborhoods.
+   - Risk: pair definition and external validity.
+   - Feasibility: medium.
+
+4. **Prototype or nearest-neighbor representation learning**.
+   - Strength: interpretable and low-complexity.
+   - Risk: may offer little over tabular baselines.
+   - Feasibility: high.
+
+5. **Transformer-based contrastive pretraining (SAINT-style)**.
+   - Strength: potentially models mixed-type interactions.
+   - Risk: overparameterized for small clinical datasets.
+   - Feasibility: low-medium.
+
+6. **Contrastive learning as an auxiliary loss alongside direct classification**.
+   - Strength: preserves standard logits.
+   - Risk: multiobjective tuning may create no reproducible gain.
+   - Feasibility: medium.
+
+## 13. Recommended Experimental Design
+
+### 13.1 Baselines
+
+Evaluate:
+
+- Logistic Regression with one-hot encoding and scaling;
+- SVM with RBF or linear kernels;
+- Random Forest;
+- Extra Trees;
+- XGBoost;
+- LightGBM or CatBoost;
+- a simple MLP;
+- and a nearest-prototype/k-NN baseline.
+
+Use the same preprocessing, folds, missingness policy, class weighting, and compute budget.
+
+### 13.2 Contrastive experiments
+
+Primary comparison:
+
+1. direct supervised baseline;
+2. direct supervised MLP;
+3. SCARF-style SSL pretraining + downstream classifier;
+4. supervised contrastive pretraining + downstream classifier;
+5. contrastive representations + LR/RF/XGB/CatBoost;
+6. k-NN/prototype embedding comparison.
+
+Add ablations:
+
+- instance discrimination vs supervised contrastive loss;
+- random corruption vs clinician-guided hormone/categorical augmentations;
+- with vs without feature-subset views;
+- with vs without class reweighting;
+- frozen encoder vs fine-tuned encoder;
+- full labels vs 50%, 25%, 10%, and 5% labeled subsets.
+
+### 13.3 Split strategy
+
+- For static public data, use repeated stratified 5-fold or 10-fold cross-validation.
+- If patient IDs exist, split by patient ID.
+- Hold out one independent test dataset, preferably a different center or public source.
+- Fit imputation, scaling, encoding, feature selection, SSL, balancing, and tuning only on training folds.
+- Preserve a never-used test set.
+
+### 13.4 Evaluation
+
+Report:
+
+- macro-F1;
+- weighted-F1;
+- macro precision and recall;
+- per-class sensitivity/specificity;
+- PR-AUC for minority classes;
+- ROC-AUC using a justified multiclass method;
+- calibration error and Brier score;
+- confusion matrix;
+- 95% bootstrap or repeated-CV confidence intervals;
+- paired statistical comparisons;
+- rare-class and false-negative results.
+
+Accuracy alone is insufficient for thyroid datasets because euthyroid/normal cases may dominate. The primary endpoint should combine macro-F1 and minority-class recall, while PR-AUC should be interpreted according to class prevalence.
+
+## 14. Final Recommended Research Direction
+
+**Recommendation:** start with a small, leakage-safe ablation study comparing supervised contrastive learning and SCARF-style label-independent pretraining against strong classical ML baselines on a public static thyroid dataset.
+
+**Provisional title:** *Contrastive Representation Learning for Tabular Thyroid Disease Classification: A Label-Efficient and Leakage-Safe Evaluation*
+
+**Research question:** Do contrastive representations improve macro-F1, minority-class performance, calibration, or label efficiency for thyroid tabular classification compared with strong supervised baselines and standard feature preprocessing?
+
+**Hypothesis:** contrastive representation learning will reduce performance loss at low labeled-data fractions and improve minority-class separation, but only if pair construction respects clinical feature relationships and class structure.
+
+**Potential contribution:** an independently tested comparison of positive-pair strategies, losses, downstream classifiers, and labeled-data fractions on thyroid tabular data.
+
+**Datasets:** UCI/Kaggle thyroid data for the reproducible development study, then NINMAS or an external multicenter thyroid dataset for validation if available.
+
+**Main method:** supervised contrastive loss as the primary hypothesis, with SCARF as the label-independent ablation and CatBoost/XGBoost/Random Forest/Logistic Regression as baselines.
+
+**Publishable threshold:** the work must demonstrate a repeatable, statistically supported improvement in the primary endpoint or label efficiency and provide external validation; an implementation-only or accuracy-only result is insufficient.
+
+**Main risks:** small data, false-positive pairs, unrealistically corrupted hormone values, leakage, class imbalance, duplicate public records, and a downstream classical ML model that is already stronger.
+
+## 15. Prioritized Paper-Reading List
+
+### Priority 1 - Read First
+
+1. **Abedin et al., 2026 - Engineering Reports**
+   - Why: strongest local evidence for real multiclass clinical thyroid ML and leakage control.
+   - Focus: dataset construction, five-class definition, VT-MI pipeline, test split, class balancing, SHAP/LIME, uncertainty/calibration.
+   - Extract: clinically valid benchmark and what a single-center thyroid study can claim.
+   - Questions: which features are truly available before diagnosis; was patient-disjoint grouping complete; can external data validate the result?
+
+2. **Ouartani and Taleb, 2025 - Foundations of Computing and Decision Sciences**
+   - Why: establishes a large public-dataset multiclass thyroid ML/DL benchmark.
+   - Focus: dataset schema and class construction, preprocessing, split, baselines, confusion matrices, metric definitions.
+   - Extract: limitations that a contrastive study should improve.
+   - Questions: are 9,172/9,173 records accurate; are classes duplicated or derived; is preprocessing within CV?
+
+3. **SCARF - Bahri et al., 2021**
+   - Why: the clearest static-tabular SSL contrastive method.
+   - Focus: corruption process, positive/negative pairs, NT-Xent/InfoNCE, downstream classifier protocol.
+   - Extract: an implementable augmentation policy and ablation variables.
+   - Questions: which thyroid feature corruption can remain clinically plausible?
+
+4. **Supervised Contrastive Learning - Khosla et al., 2020**
+   - Why: best label-informed contrastive formulation for valid thyroid classes.
+   - Focus: same-class positives, negatives, SupCon loss, batch sampling, and temperature.
+   - Extract: class-conditional pair construction.
+   - Questions: how should class imbalance and batch composition be controlled?
+
+### Priority 2 - Read for Methodology
+
+5. **VIME - Yoon et al., 2020**
+   - Why: tabular masking/reconstruction SSL and semi-supervised foundation.
+   - Focus: mask mechanism, reconstruction, consistency loss, small-labeled-data experiments.
+   - Extract: alternative pretext tasks and label-efficiency baselines.
+
+6. **SubTab - Ucar et al., 2021**
+   - Why: defines an alternative pair-construction mechanism for tabular feature subsets.
+   - Focus: feature grouping, overlap, reconstruction/contrastive losses.
+   - Extract: clinically grouped thyroid feature views.
+
+7. **SAINT - Somepalli et al., 2021**
+   - Why: contrastive tabular transformer baseline.
+   - Focus: row/column attention, pretraining objective, downstream implementation.
+   - Extract: why a complex neural model may not beat gradient boosting.
+
+8. **Relevant patient-similarity/EHR paper**
+   - Why: provides evidence for non-imaging patient embeddings.
+   - Focus: pair construction, longitudinal versus static data, negative selection.
+   - Extract: which similarity ideas require longitudinal records.
+   - Search requirement: verify exact title and metadata against PubMed/OpenAlex before reading.
+
+### Priority 3 - Supporting Evidence
+
+9. **Cluster-based thyroid balancing and XAI study**
+   - Why: imbalance and explainability benchmark.
+   - Focus: cluster balancing, unchanged test set, XGB result, SHAP/Shapash.
+   - Extract: avoiding leakage and justifying rare-class rebalancing.
+
+10. **Hybrid Kaggle/UCI thyroid ML study**
+   - Why: standard feature selection and ensemble comparison.
+   - Focus: preprocessing, SMOTE-ENN, RDKVT/RDKST, 98.98% claim, uncertainty and leakage.
+   - Extract: which results are comparable and which require independent reproduction.
+
+11. **Deep Patient / Med2Vec / MiME**
+   - Why: foundational context for clinical representation learning.
+   - Focus: static versus longitudinal patient representations and downstream tasks.
+   - Extract: motivation only, not evidence for thyroid tabular contrastive learning.
+
+## 16. Reading Order and Reading Roadmap
+
+1. Read Abedin 2026 to establish clinical multiclass variables and leakage controls.
+2. Read Ouartani/Taleb 2025 to identify public-dataset strengths and weaknesses.
+3. Read SCARF to understand static-tabular pair construction.
+4. Read Supervised Contrastive Learning to understand the label-informed alternative.
+5. Read VIME and SubTab to identify feature-masking and feature-subset alternatives.
+6. Read SAINT only after the small-data baselines are defined.
+7. Read the cluster-balancing thyroid paper to finalize imbalance evaluation.
+8. Read the UCI/Kaggle hybrid thyroid paper to verify benchmark preprocessing.
+9. Read Deep Patient/Med2Vec/MiME as contextual patient-embedding evidence.
+10. Return to the gap table and freeze the protocol before implementation.
+
+**Reading notes to record:**
+
+- exact dataset and target definition;
+- leakage controls;
+- positive/negative pair construction;
+- augmentation or corruption;
+- loss and temperature;
+- downstream classifier;
+- label proportion;
+- metrics and uncertainty;
+- whether results are independently reproduced.
+
+## 17. Final Research Decision and Next Steps
+
+### Final decision
+
+The strongest feasible project is **a supervised-contrastive versus label-free-contrastive ablation on thyroid tabular data**, not a contrastive-only performance claim. A preliminary title, question, and hypothesis are given above.
+
+### Immediate next steps
+
+1. Reproduce a strong CatBoost/XGBoost/RF/LR baseline on one fixed UCI/Kaggle thyroid split.
+2. Define the target and harmonize it across datasets before coding.
+3. Build nested repeated stratified CV and patient-ID splitting where available.
+4. Implement:
+   - SCARF-style SSL;
+   - supervised contrastive learning;
+   - direct MLP;
+   - embeddings + LR/RF/XGB/CatBoost.
+5. Run label-efficiency experiments.
+6. Recheck pair construction and calibration on withheld test data.
+7. Verify final paper citations against the publisher pages and DOI records.
+8. Only claim novelty if the independent/publication search confirms no direct thyroid tabular contrastive study.
