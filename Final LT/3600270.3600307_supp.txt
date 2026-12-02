@@ -1,0 +1,48 @@
+# Paper 1 ? Why do tree-based models still outperform deep learning on typical tabular data?
+
+## 1. Abstract
+Faithful summary: The text benchmarks deep-learning and tree-based methods on 45 selected tabular datasets. Tree models remain state of the art on medium-sized datasets (about 10K samples). The authors identify robustness to irrelevant features, preserving feature orientation, and learning irregular functions as challenges for neural methods.
+Easy explanation: On many ordinary tables, a well-tuned tree can still beat a neural network.
+
+## 2. Research Problem
+- Problem: Whether deep learning is consistently superior on tabular data.
+- Existing limitations: Prior comparisons often lacked consistent data and tuning.
+- Research objective: Benchmark deep and tree-based methods and investigate their inductive biases.
+- Contribution: 45-dataset benchmark, tuning methodology, and raw baseline search results.
+- What problem it solves: Provides a comparable basis for evaluating tabular models.
+
+## 3. Dataset
+- Source: 45 reference datasets from varied domains; text says shared through OpenML.
+- Sample size: Varies; medium-sized is characterized as about 10K samples.
+- Patient/data type: General tabular data, not a thyroid cohort.
+- Target: Dataset-specific classification or regression targets.
+- Classes: Task-dependent; no single class set.
+- Train/test split: Dataset-specific; one universal ratio is not reported in the extracted text.
+
+## 4. Variables & Feature Importance
+- Input features: Heterogeneous tabular features.
+- Target variable: Varies by benchmark dataset.
+- Most important features: No shared ranking reported.
+- Feature selection method: No single method reported.
+- Feature importance ranking: Not reported.
+- Why important: Analysis emphasizes robustness to irrelevant features, orientation, and irregular functions.
+
+## 5. Models & Method
+- Models used: Neural methods including MLP/SAINT and tree methods including Random Forest/XGBoost; other deep methods are benchmarked.
+- Proposed/best model: No new classifier; tree methods lead overall on medium-sized data.
+- Baselines: Competing neural and tree-based learners.
+- Preprocessing: Standard benchmark preparation; details are dataset-specific.
+- Class balancing: No universal procedure reported.
+- Method: Benchmark with hyperparameter search and empirical analysis of model biases.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Benchmark comparison | Not reported | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Tree-based methods overall on medium-sized datasets; no single learner wins every task.
+- Best result: Trees remain state of the art around 10K samples; exact aggregate scores not reported in the abstract.
+- Improvement over baseline: No universal numeric improvement reported.
+- Authors' conclusion: Tabular neural networks should handle irrelevant features, preserve orientation, and learn irregular functions.
+
+## 7. What We Learned
+The benchmark motivates testing tabular neural methods against strong tree baselines. It has no thyroid-specific or contrastive experiment. Although the filename says supplement, the extracted text includes the title and abstract; claims here are limited to that text.

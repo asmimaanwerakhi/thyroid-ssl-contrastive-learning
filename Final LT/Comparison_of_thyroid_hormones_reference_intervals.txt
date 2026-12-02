@@ -1,0 +1,48 @@
+# Paper 3 ? Comparison of thyroid hormones reference intervals based on thyroid antibody levels: A multicenter study
+
+## 1. Abstract
+Faithful summary: The study estimates reference intervals (RIs) for TSH, free T4, and free T3 by antibody status and analyzer using RefineR. RIs differ between antibody-positive and negative groups, particularly for TSH, and vary by sex and analyzer.
+Easy explanation: One lab's normal range may not suit every antibody group, sex, or analyzer.
+
+## 2. Research Problem
+- Problem: Reference intervals may not reflect differences by antibody status, sex, and analyzer.
+- Existing limitations: Manufacturer ranges may not be subgroup- or population-specific.
+- Research objective: Estimate analyzer-specific hormone RIs with and without antibody stratification.
+- Contribution: Multicenter comparison of antibody-stratified RIs using RefineR.
+- What problem it solves: Supports context-sensitive interpretation of thyroid lab results.
+
+## 3. Dataset
+- Source: Multicenter thyroid-function-test records described in the article.
+- Sample size: 9,828 participants (1,989 male; 7,839 female).
+- Patient/data type: Human clinical lab records; several analyzer kits are described.
+- Target: RIs for TSH, fT4, and fT3, estimated by antibody status.
+- Classes: Antibody-positive/negative and sex/analyzer subgroups; not a classification dataset.
+- Train/test split: Not applicable; this is RI estimation, not a train/test ML experiment.
+
+## 4. Variables & Feature Importance
+- Input features: TSH, fT4, fT3, thyroid antibody status, sex, and analyzer context.
+- Target variable: Estimated hormone reference intervals.
+- Most important features: No ranking; antibody status and demographic/analyzer strata are investigated.
+- Feature selection method: Not applicable/reported.
+- Feature importance ranking: Not applicable/reported.
+- Why important: Subgroup differences can affect interpretation of laboratory results.
+
+## 5. Models & Method
+- Models used: No predictive classifier; R and RefineR are used for RI estimation.
+- Proposed/best model: Not applicable.
+- Baselines: RIs estimated without antibody stratification are compared with stratified RIs.
+- Preprocessing: Participant screening and subgrouping are described.
+- Class balancing: Not applicable.
+- Method: Estimate central 95% hormone intervals by sex, antibody status, and analyzer.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Not a classification study | Not reported | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Not applicable.
+- Best result: Female Abbott TSH RI: Ab(+) 0.41?7.44 mU/L vs Ab(?) 0.24?3.50 mU/L; these are intervals, not model scores.
+- Improvement over baseline: Not applicable; interval differences are reported.
+- Authors' conclusion: Antibody status significantly affects thyroid hormone RIs, particularly TSH; further standardization is needed.
+
+## 7. What We Learned
+Relevant to thyroid lab interpretation and cohort construction, but it does not train a tabular ML or contrastive model. Analyzer and subgroup context may matter when harmonizing features.

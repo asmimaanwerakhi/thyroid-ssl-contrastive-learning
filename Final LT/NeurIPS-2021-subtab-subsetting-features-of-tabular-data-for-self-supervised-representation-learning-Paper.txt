@@ -1,0 +1,48 @@
+# Paper 12 ? SubTab: Subsetting Features of Tabular Data for Self-Supervised Representation Learning
+
+## 1. Abstract
+Faithful summary: SubTab turns tabular representation learning into a multi-view task by dividing features into subsets and reconstructing full data from partial-feature views. At test time it aggregates subset representations through collaborative inference. The abstract reports 98.31% accuracy on MNIST in tabular form and improvement over baselines on three other real-world datasets.
+Easy explanation: Train on different groups of columns and combine their representations to describe each row.
+
+## 2. Research Problem
+- Problem: Effective augmentations for unlabeled tabular data are hard to design.
+- Existing limitations: Image/audio/text augmentations exploit structure that may not exist in tables.
+- Research objective: Learn useful tabular representations from feature subsets.
+- Contribution: Multi-view SubTab framework and collaborative inference.
+- What problem it solves: Self-supervised representation learning when labels are limited or absent.
+
+## 3. Dataset
+- Source: MNIST represented as tabular features and three other real-world datasets.
+- Sample size: Not reported in the abstract excerpt.
+- Patient/data type: Tabular benchmarks; three real-world datasets are not identified in the abstract.
+- Target: Dataset-specific classification labels in accuracy experiments.
+- Classes: Dataset-dependent; exact classes not reported here.
+- Train/test split: Test-set accuracy reported; exact split details not given in abstract.
+
+## 4. Variables & Feature Importance
+- Input features: Tabular columns divided into subsets.
+- Target variable: Dataset-specific downstream classification label.
+- Most important features: Not reported.
+- Feature selection method: Feature subsetting is the representation strategy, not supervised ranking.
+- Feature importance ranking: Not reported.
+- Why important: Multiple partial views are combined to capture latent information.
+
+## 5. Models & Method
+- Models used: SubTab and autoencoder/self-supervised baselines.
+- Proposed/best model: SubTab framework.
+- Baselines: Autoencoders and other self-supervised models using the same architecture.
+- Preprocessing: Feature subsets and tested noise types; swap-noise improved reported performance.
+- Class balancing: Not reported.
+- Method: Reconstruct data from feature subsets, learn multi-view latent representations, aggregate at inference.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+SubTab (MNIST tabular setting) | 98.31% | Not reported | Not reported | Not reported | Not reported
+
+- Best model: SubTab in reported comparisons; abstract highlights MNIST.
+- Best result: 98.31% accuracy on MNIST; abstract says it beats baselines on three other datasets without giving scores.
+- Improvement over baseline: Qualitative on the other datasets; exact deltas not reported in abstract.
+- Authors' conclusion: Feature-subset multi-view learning can produce useful tabular representations.
+
+## 7. What We Learned
+SubTab uses multiple column views rather than image-style augmentations. It is methodologically relevant to thyroid tables, but the extracted abstract gives no thyroid-specific result or contrastive loss.

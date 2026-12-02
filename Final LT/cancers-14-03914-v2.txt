@@ -1,0 +1,48 @@
+# Paper 2 ? Thyroid Disease Prediction Using Selective Features and Machine Learning Techniques
+
+## 1. Abstract
+Faithful summary: This study evaluates feature engineering/selection with ML and DL for multi-category thyroid prediction. It compares forward selection, backward elimination, bidirectional elimination, and Extra Trees-based selection. The abstract reports about 0.99 accuracy for Random Forest with Extra Trees-selected features.
+Easy explanation: The authors try different ways of choosing thyroid-test columns, then compare classifiers.
+
+## 2. Research Problem
+- Problem: Thyroid prediction studies may use limited features, mostly binary targets, and weak validation.
+- Existing limitations: Feature selection and broader validation are underexplored.
+- Research objective: Evaluate feature-selection strategies with ML/DL classifiers.
+- Contribution: Compare several selectors and classifiers using test and cross-validation evaluation.
+- What problem it solves: Studies whether selecting variables can improve thyroid classification.
+
+## 3. Dataset
+- Source: UCI thyroid disease dataset.
+- Sample size: Dataset description says 9,172 observations/31 features. The train/test class-count table totals 1,774; the relationship is unclear in the extract.
+- Patient/data type: Thyroid clinical/lab records with mixed feature types.
+- Target: Thyroid diagnostic category.
+- Classes: Text discusses ten disease classes; split table shows five target codes. Post-processing class scope is unclear.
+- Train/test split: 80:20; 10-fold cross-validation is also reported.
+
+## 4. Variables & Feature Importance
+- Input features: 31 mixed-type thyroid attributes.
+- Target variable: Thyroid diagnosis.
+- Most important features: Complete final ranking not verified in the extracted text.
+- Feature selection method: Forward selection, backward elimination, bidirectional elimination, Extra Trees-based selection.
+- Feature importance ranking: Not reported as a complete ranking here.
+- Why important: Selection is used to reduce redundant variables and improve prediction.
+
+## 5. Models & Method
+- Models used: RF, GBM, Logistic Regression, AdaBoost, SVM, LSTM, CNN, and CNN-LSTM are named in the text.
+- Proposed/best model: Random Forest with Extra Trees-selected features.
+- Baselines: Other selector/model combinations and conventional/deep classifiers.
+- Preprocessing: Selects a subset of target classes; full preprocessing/count reconciliation is unclear.
+- Class balancing: A balanced/prepared dataset is described; exact balancing operation is not verified here.
+- Method: Compare feature selectors and classifiers on held-out data and with cross-validation.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Random Forest + Extra Trees selection | About 0.99 | Not reported | Not reported | Reported, exact value not reported | Not reported
+
+- Best model: Random Forest with Extra Trees-selected features.
+- Best result: About 0.99 accuracy; exact F1 value is not available in the abstract.
+- Improvement over baseline: No single numeric improvement reported in the available summary.
+- Authors' conclusion: Extra Trees selection with Random Forest gives strong thyroid-prediction performance.
+
+## 7. What We Learned
+Directly relevant to thyroid tabular ML: feature selection and validation choices matter. Resolve the sample/class-count discrepancy before reuse. Contrastive learning is not evaluated.

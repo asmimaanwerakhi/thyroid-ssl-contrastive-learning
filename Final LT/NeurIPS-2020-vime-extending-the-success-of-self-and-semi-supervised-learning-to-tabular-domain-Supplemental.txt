@@ -1,0 +1,48 @@
+# Paper 11 ? VIME: Extending the Success of Self- and Semi-supervised Learning to Tabular Domain (Supplementary Materials)
+
+## 1. Abstract
+No abstract is present in this extracted supplementary file. Faithful summary: It provides VIME diagrams, dataset descriptions, additional experiments/ablations, baselines, and implementation/hyperparameter discussion for self- and semi-supervised tabular learning.
+Easy explanation: VIME masks/corrupts table entries and trains a model to recover useful information.
+
+## 2. Research Problem
+- Problem: Use unlabeled tabular data to learn representations and improve prediction with limited labels.
+- Existing limitations: The supplement discusses a need for effective self/semi-supervised methods for tables.
+- Research objective: Document VIME datasets, additional analyses, and implementation.
+- Contribution: Supplementary data descriptions, ablations, and model analyses; this is not the full primary paper.
+- What problem it solves: Provides support material for self/semi-supervised learning on tables.
+
+## 3. Dataset
+- Source: 11 datasets: six genomics, two clinical prostate-cancer datasets (UK/US), and three public datasets (UCI Income, MNIST, UCI Blog).
+- Sample size: Varies; supplement lists UK 10,086, US 240,486, Income 48,842, MNIST 70,000, Blog 60,021.
+- Patient/data type: Genomic data, prostate-cancer records, public tabular and image data.
+- Target: Dataset-specific; UK clinical task uses treatment information as label; others vary.
+- Classes: Dataset/task-dependent; no shared class set.
+- Train/test split: Varies. Supplement describes 10% test for genomics, 50% test for UK clinical data, separate supplied splits for public data; US clinical data used as unlabeled in the described setup.
+
+## 4. Variables & Feature Importance
+- Input features: Dataset-specific genomic/tabular features; UK clinical data include age, PSA, cancer stages, and other variables.
+- Target variable: Dataset-specific (treatment label for UK task is explicit).
+- Most important features: No shared ranking reported.
+- Feature selection method: No common method reported.
+- Feature importance ranking: Not reported.
+- Why important: Pretext tasks use feature and mask information; no clinical ranking is supplied.
+
+## 5. Models & Method
+- Models used: VIME self/semi-supervised frameworks; additional self-supervised baselines are compared.
+- Proposed/best model: VIME, as described in the supplement.
+- Baselines: Includes Split-brain and SimCLR; other comparisons are dataset-specific.
+- Preprocessing: Feature corruption/masking; dataset-specific preparation and hyperparameters.
+- Class balancing: No universal procedure reported.
+- Method: Estimate corrupted feature values and mask vectors; semi-supervised setup incorporates unlabeled data.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Supplementary metrics | Not reported in extract | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Not established by this supplement alone.
+- Best result: No complete numeric score table recoverable from the extracted text; figures/tables are referenced.
+- Improvement over baseline: Not reported numerically in text inspected.
+- Authors' conclusion: This file documents additional experiments/analyses; primary-paper conclusions are not reproduced here.
+
+## 7. What We Learned
+VIME is relevant as tabular self/semi-supervised pretraining, but this is supplementary material and not a thyroid study. Masking/reconstruction may inform tabular representation learning; no thyroid-specific effect is shown.

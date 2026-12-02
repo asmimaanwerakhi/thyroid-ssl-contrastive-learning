@@ -1,0 +1,48 @@
+# Paper 9 ? A Transparent AI-Driven Multiclass Decision Support System for Thyroid Risk Prediction Using Machine Learning and Deep Learning Approaches
+
+## 1. Abstract
+Faithful summary: The paper proposes an interpretable thyroid workflow using 9,172 records and 31 features, feature selection, ML/DL, SHAP, and LIME. The abstract reports Gradient Boosting as most accurate at 0.97.
+Easy explanation: Predict thyroid categories and show which measurements influenced each prediction.
+
+## 2. Research Problem
+- Problem: Need accurate, interpretable thyroid prediction across diagnostic categories.
+- Existing limitations: Complex datasets and black-box predictions can hinder clinical use.
+- Research objective: Evaluate ML/DL classifiers with selection and explainability.
+- Contribution: Feature-selection comparisons plus global SHAP and local LIME explanations.
+- What problem it solves: Supports transparent multiclass thyroid-risk prediction.
+
+## 3. Dataset
+- Source: Kaggle thyroid disease dataset.
+- Sample size: 9,172 samples, 31 features.
+- Patient/data type: Mixed Boolean, numeric, and string thyroid records.
+- Target: Thyroid diagnostic category.
+- Classes: Abstract says five categories; detailed mapping lists multiple subdiagnoses, so exact encoding is not reconciled here.
+- Train/test split: Not reported in the extracted abstract/verified dataset section.
+
+## 4. Variables & Feature Importance
+- Input features: Thyroid attributes including age, sex, treatment/history indicators, and lab measurements.
+- Target variable: Thyroid diagnosis category.
+- Most important features: SHAP/LIME used; complete ranking not verified in extracted abstract.
+- Feature selection method: Extra Trees Classifier, Mutual Information, Recursive Feature Elimination.
+- Feature importance ranking: Not reported as a complete verified ordering here.
+- Why important: Selectors reduce dimensionality; SHAP explains global influence and LIME individual predictions.
+
+## 5. Models & Method
+- Models used: ML and DL classifiers; Gradient Boosting explicitly has top accuracy.
+- Proposed/best model: Gradient Boosting.
+- Baselines: Other evaluated ML/DL models; complete list not verified in abstract.
+- Preprocessing: Mixed-type data and initial class imbalance described; exact encoding/imputation not summarized.
+- Class balancing: Initial data imbalanced; balancing procedure not verified.
+- Method: Compare models/selectors, then explain predictions with SHAP and LIME.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Gradient Boosting | 0.97 | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Gradient Boosting.
+- Best result: Accuracy 0.97, as reported in abstract.
+- Improvement over baseline: Numeric improvement not reported in extracted abstract.
+- Authors' conclusion: Workflow aims to combine predictive accuracy and transparent clinical explanations.
+
+## 7. What We Learned
+Directly relevant to thyroid tabular ML, feature selection, and explainability. Extracted text does not report contrastive learning; class coding and evaluation split should be checked before cross-study comparison.

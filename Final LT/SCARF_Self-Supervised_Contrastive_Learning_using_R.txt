@@ -1,0 +1,48 @@
+# Paper 14 ? SCARF: Self-Supervised Contrastive Learning using Random Feature Corruption
+
+## 1. Abstract
+Faithful summary: SCARF creates contrastive views by corrupting a random subset of features and pretrains deep networks on 69 OpenML-CC18 real-world classification datasets. The abstract reports benefits in fully supervised, noisy-label, and semi-supervised settings and says SCARF outperforms alternatives such as autoencoders.
+Easy explanation: Replace some columns with sampled values to create a second view, then learn that both views describe the same row.
+
+## 2. Research Problem
+- Problem: Contrastive learning is less developed for real-world tabular data.
+- Existing limitations: Vision/language approaches are domain-specific; labels may be scarce or noisy.
+- Research objective: Create a broadly applicable tabular contrastive pretraining method.
+- Contribution: Random-feature-corruption views and evaluation on 69 benchmark datasets.
+- What problem it solves: Learns tabular representations from unlabeled data for downstream classification.
+
+## 3. Dataset
+- Source: OpenML-CC18 benchmark.
+- Sample size: 69 real-world tabular classification datasets; per-dataset counts not reported in abstract.
+- Patient/data type: General tabular classification data, not specifically thyroid cohorts.
+- Target: Dataset-specific classification label.
+- Classes: Dataset-dependent; exact class counts vary.
+- Train/test split: Dataset-specific benchmark splits; exact ratio not reported in abstract.
+
+## 4. Variables & Feature Importance
+- Input features: Tabular feature columns.
+- Target variable: Dataset-specific class label.
+- Most important features: No common ranking reported.
+- Feature selection method: Random feature corruption is augmentation, not a feature-ranking selector.
+- Feature importance ranking: Not reported.
+- Why important: Corruption supplies alternative views for contrastive pretraining.
+
+## 5. Models & Method
+- Models used: Deep networks pretrained with SCARF; comparisons include autoencoders and other strategies.
+- Proposed/best model: SCARF pretraining.
+- Baselines: Autoencoders and alternative representation-learning approaches.
+- Preprocessing: Corrupt a random subset of features to construct views.
+- Class balancing: No general procedure reported.
+- Method: Contrastive pretraining followed by supervised classification; tested with label noise and limited labels.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+SCARF benchmark | Absolute values not reported | Not reported | Not reported | Not reported | Not reported
+
+- Best model: SCARF generally outperforms evaluated alternatives in reported comparisons.
+- Best result: Extracted text reports roughly 1?2% relative gain across the board, not absolute values.
+- Improvement over baseline: 1?2% relative gain reported; exact per-dataset values not in abstract.
+- Authors' conclusion: Random feature corruption is a simple contrastive strategy that helps tabular classification, including with noisy or limited labels.
+
+## 7. What We Learned
+Directly relevant to tabular contrastive learning; its corruption augmentation could be tested on thyroid data. The benchmark is not thyroid-specific, and transfer is unverified.

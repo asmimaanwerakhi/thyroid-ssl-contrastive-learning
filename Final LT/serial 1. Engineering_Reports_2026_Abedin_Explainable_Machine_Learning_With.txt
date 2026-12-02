@@ -1,0 +1,48 @@
+# Paper 15 ? Explainable Machine Learning With Hybrid Feature Selection for Thyroid Disease Classification: A Case Study in Bangladesh
+
+## 1. Abstract
+Faithful summary: The study analyzes 348 NINMAS patient records from Dhaka (October?December 2024). It evaluates classifiers for five thyroid-status classes with a 70:30 patient-disjoint split and stratified cross-validation. CatBoost and Bagging Ensemble report 96.15% test accuracy; macro-F1 is 94.90%.
+Easy explanation: Test classifiers on a small local thyroid cohort and explain which lab measurements influence predictions.
+
+## 2. Research Problem
+- Problem: Support accurate, interpretable thyroid diagnosis in a local clinical setting.
+- Existing limitations: Benchmark-only models may not reflect local patient data; multiclass states are challenging.
+- Research objective: Evaluate ML models and hybrid feature selection on local records.
+- Contribution: Patient-disjoint evaluation, hybrid feature selection, SHAP/LIME interpretation.
+- What problem it solves: Classifies euthyroid, overt, and subclinical thyroid states.
+
+## 3. Dataset
+- Source: National Institute of Nuclear Medicine and Allied Sciences (NINMAS), Dhaka, Bangladesh.
+- Sample size: 348 records, October?December 2024.
+- Patient/data type: Patient records with thyroid-test and clinical data.
+- Target: Thyroid diagnostic status.
+- Classes: Euthyroid 217; clinical hyperthyroid 51; subclinical hyperthyroid 33; clinical hypothyroid 28; subclinical hypothyroid 19.
+- Train/test split: 70% train/30% test; 10-fold stratified CV on training data; patient-disjoint partitioning reported.
+
+## 4. Variables & Feature Importance
+- Input features: Clinical/laboratory features; interpretability analysis highlights TSH and free thyroxine.
+- Target variable: Five-class thyroid status.
+- Most important features: TSH and free thyroxine are highlighted; full ordering not verified here.
+- Feature selection method: Hybrid Variance Threshold and Mutual Information Gain (VT + MIG).
+- Feature importance ranking: Full ranking not reported in abstract excerpt.
+- Why important: Feature reduction is intended to improve interpretability without sacrificing accuracy; SHAP/LIME explain model behavior.
+
+## 5. Models & Method
+- Models used: Conventional and ensemble classifiers, including CatBoost and Bagging Ensemble.
+- Proposed/best model: CatBoost and Bagging Ensemble tie at the reported test accuracy.
+- Baselines: Other conventional/ensemble algorithms; complete list not given here.
+- Preprocessing: Exploratory analysis and feature engineering; details are dataset-specific.
+- Class balancing: Not reported in abstract excerpt.
+- Method: Multiclass evaluation with hybrid feature selection, stratified CV, patient-disjoint testing, and XAI.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+CatBoost / Bagging Ensemble | 96.15% | Not reported | Not reported | 94.90% macro-F1 | Not reported
+
+- Best model: CatBoost and Bagging Ensemble tie at reported test accuracy.
+- Best result: Accuracy 96.15%; macro-F1 94.90%; weighted-F1 96.09% also reported.
+- Improvement over baseline: No single numeric delta reported.
+- Authors' conclusion: Hybrid selection and explainability support accurate, interpretable multiclass classification; broader clinical conclusions are not verified here.
+
+## 7. What We Learned
+Directly relevant to thyroid tabular ML: local patient records, multiple classes, and a patient-disjoint test. The cohort is modest and no contrastive learning is tested, so generalization to other populations/SSL methods is unverified.

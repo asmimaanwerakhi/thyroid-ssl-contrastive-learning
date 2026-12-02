@@ -1,0 +1,48 @@
+# Paper 10 ? Supervised Contrastive Learning
+
+## 1. Abstract
+Faithful summary: The paper extends batch contrastive learning to supervised representations: same-class examples are drawn together and different-class examples separated. It compares two SupCon formulations and reports 81.4% ImageNet top-1 with ResNet-200, 0.8 percentage points above the best number cited for that architecture.
+Easy explanation: Class labels teach an encoder which examples should have similar representations.
+
+## 2. Research Problem
+- Problem: Use labels more effectively for supervised representation learning.
+- Existing limitations: Earlier contrastive losses may not use class labels in this manner.
+- Research objective: Adapt batch contrastive learning to full supervision and compare loss formulations.
+- Contribution: SupCon objectives and tests of accuracy, robustness, stability, and transfer.
+- What problem it solves: Learns class-separable image representations.
+
+## 3. Dataset
+- Source: ImageNet and other image datasets mentioned in the paper.
+- Sample size: Not reported in abstract excerpt.
+- Patient/data type: Image classification, not patient tabular records.
+- Target: Image class labels.
+- Classes: Dataset-defined image classes; exact counts not reported here.
+- Train/test split: Standard image benchmark protocol; exact ratios not reported in abstract.
+
+## 4. Variables & Feature Importance
+- Input features: Image pixels/learned image embeddings.
+- Target variable: Image category.
+- Most important features: Not reported; no clinical variable ranking.
+- Feature selection method: Not applicable/reported.
+- Feature importance ranking: Not reported.
+- Why important: Loss shapes representations based on class membership.
+
+## 5. Models & Method
+- Models used: ResNet variants, including ResNet-200.
+- Proposed/best model: Supervised Contrastive (SupCon) loss.
+- Baselines: Cross-entropy and established contrastive/triplet/N-pairs losses.
+- Preprocessing: Image augmentation; further details are outside the abstract.
+- Class balancing: Not reported.
+- Method: Train embeddings so same-class examples attract and different-class examples repel.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+ResNet-200 + SupCon (ImageNet top-1) | 81.4% | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Authors identify a best SupCon formulation; specific formulation not summarized here.
+- Best result: 81.4% ImageNet top-1, 0.8 percentage points above cited ResNet-200 result.
+- Improvement over baseline: 0.8 percentage points in that comparison; other experiments report consistent advantages over cross-entropy.
+- Authors' conclusion: SupCon improves image accuracy, corruption robustness, and hyperparameter stability.
+
+## 7. What We Learned
+SupCon may be adapted to tabular data, but this evidence is from images, not thyroid records, and does not establish clinical-tabular performance.

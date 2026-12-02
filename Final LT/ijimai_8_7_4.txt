@@ -1,0 +1,48 @@
+# Paper 5 ? Semi-Supervised Machine Learning Approaches for Thyroid Disease Prediction and its Integration With the Internet of Everything
+
+## 1. Abstract
+Faithful summary: The study explores semi-supervised learning for thyroid disorders, treating initially normal-labeled subjects as unlabeled to address subtle cases. FixMatch, co-training, and self-training are compared with supervised Naive Bayes and logistic regression. FixMatch reports accuracy 0.9054, sensitivity 0.9494, NPV 0.9365, and F1 0.9146.
+Easy explanation: The method learns from records without labels as well as labeled records.
+
+## 2. Research Problem
+- Problem: Some thyroid disorders may be missed when conventional tests appear normal.
+- Existing limitations: Diagnosis and fully supervised learning depend on existing labels.
+- Research objective: Use unlabeled normal-labeled records to improve thyroid prediction.
+- Contribution: Semi-supervised comparisons and a proposed IoE integration framework.
+- What problem it solves: Tests whether unlabeled patient data can help identify thyroid disorders.
+
+## 3. Dataset
+- Source: UCI thyroid dataset.
+- Sample size: 7,200 patients, 21 features.
+- Patient/data type: Thyroid records with demographic, treatment, and clinical test variables.
+- Target: Thyroid status.
+- Classes: Normal 166, hyperthyroidism 368, hypothyroidism 6,666; initially normal labels are withheld for the semi-supervised setup.
+- Train/test split: Labeled data split into training and test; exact ratio not reported in the extract.
+
+## 4. Variables & Feature Importance
+- Input features: 21 thyroid variables, including age, sex, treatment history, and clinical test results.
+- Target variable: Thyroid status.
+- Most important features: Not reported.
+- Feature selection method: None; authors state feature selection/reduction was not applied.
+- Feature importance ranking: Not reported.
+- Why important: Features are used jointly; no ranking is supplied.
+
+## 5. Models & Method
+- Models used: FixMatch, co-training, self-training, Naive Bayes, logistic regression.
+- Proposed/best model: FixMatch.
+- Baselines: Supervised Naive Bayes/logistic regression and other semi-supervised methods.
+- Preprocessing: Data reported complete and normalized; normal-subject labels withheld.
+- Class balancing: No balancing procedure reported; raw counts are highly skewed.
+- Method: Compare supervised and semi-supervised learning using labeled/unlabeled data.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+FixMatch | 0.9054 | Not reported (NPV 0.9365 reported) | 0.9494 sensitivity | 0.9146 | Not reported
+
+- Best model: FixMatch among compared approaches.
+- Best result: Accuracy 0.9054, sensitivity 0.9494, NPV 0.9365, F1 0.9146.
+- Improvement over baseline: Outperforms traditional supervised approaches across several metrics; numeric delta not reported.
+- Authors' conclusion: Semi-supervised learning may support early detection; an IoE framework is proposed.
+
+## 7. What We Learned
+Relevant to limited-label thyroid learning and class imbalance. The semi-supervised setup complements contrastive learning conceptually but does not use a contrastive objective.

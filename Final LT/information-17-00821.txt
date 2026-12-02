@@ -1,0 +1,48 @@
+# Paper 6 ? Contrastive Representation Learning on TabTransformer Latent Features for Imbalanced Post-Stroke mRS Classification
+
+## 1. Abstract
+Faithful summary: The study predicts post-stroke outcome from clinical tables with a TabTransformer encoder, supervised contrastive learning, and focal loss. Without resampling, it reports accuracy 0.92, macro-F1 0.80, and minority-class precision/recall 0.67/0.64.
+Easy explanation: Contrastive learning separates outcome representations while focal loss emphasizes rare unfavorable cases.
+
+## 2. Research Problem
+- Problem: Heterogeneous clinical data and imbalanced outcomes make minority cases hard to identify.
+- Existing limitations: Models may favor majority classes; resampling changes the data distribution.
+- Research objective: Improve prediction without resampling.
+- Contribution: TabTransformer latent features with supervised contrastive learning and focal loss.
+- What problem it solves: Predicts favorable versus unfavorable post-stroke function from clinical tabular data.
+
+## 3. Dataset
+- Source: Retrospective University Hospital of Salamanca and Salamanca 112 records, 2016?2019.
+- Sample size: 1,531 patients after quality screening.
+- Patient/data type: Ischemic stroke records; 16 predictors and one outcome.
+- Target: Binary modified Rankin Scale outcome.
+- Classes: Favorable mRS 0?2: 1,339 (87.45%); unfavorable mRS 3?6: 192 (12.54%).
+- Train/test split: Stratified 5-fold CV; each fold is test, remaining data split 80% train/20% validation.
+
+## 4. Variables & Feature Importance
+- Input features: 16 clinical predictors spanning demographics, neurological assessment, and medical history/management.
+- Target variable: Binary mRS outcome (mRS_BIN).
+- Most important features: No ranking reported.
+- Feature selection method: Not reported.
+- Feature importance ranking: Not reported.
+- Why important: Encoder represents heterogeneous patient information; no individual-feature explanation verified.
+
+## 5. Models & Method
+- Models used: TabTrans-SCL and compared tabular/deep and tree models, including XGBoost, LightGBM, Random Forest.
+- Proposed/best model: TabTransformer + Supervised Contrastive Learning + Focal Loss (TabTrans-SCL).
+- Baselines: Alternative neural/tabular and gradient-boosting/tree approaches.
+- Preprocessing: Clinical records screened for inconsistencies; detailed encoding/scaling should be checked in the paper.
+- Class balancing: No resampling; focal loss handles imbalance in the objective.
+- Method: Learn latent patient representations contrastively and classify with an imbalance-aware focal-loss objective.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+TabTrans-SCL | 0.92 | 0.67 (minority) | 0.64 (minority) | 0.80 macro-F1 | Not reported
+
+- Best model: TabTrans-SCL among compared models.
+- Best result: Accuracy 0.92, macro-F1 0.80, minority precision 0.67 and recall 0.64.
+- Improvement over baseline: Abstract reports better balance of metrics; exact delta not reported.
+- Authors' conclusion: Improves minority-outcome identification while maintaining overall performance.
+
+## 7. What We Learned
+A direct example of supervised contrastive learning on imbalanced clinical tables. The endpoint is stroke, not thyroid disease; transfer to thyroid tasks remains unverified.

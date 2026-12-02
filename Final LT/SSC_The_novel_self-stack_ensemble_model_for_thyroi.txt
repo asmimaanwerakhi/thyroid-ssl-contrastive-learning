@@ -1,0 +1,48 @@
+# Paper 8 ? SSC: The novel self-stack ensemble model for thyroid disease prediction
+
+## 1. Abstract
+Faithful summary: The study uses UCI thyroid data, down-samples majority classes, and proposes a Random-Forest-based self-stacking classifier. The abstract reports 99.5% accuracy and 100% macro precision, recall, and F1 for the named diagnoses.
+Easy explanation: Reduce majority examples, then combine Random Forest predictions in a stacking approach.
+
+## 2. Research Problem
+- Problem: Imbalanced thyroid labels can make minority diagnoses difficult to detect.
+- Existing limitations: Models trained on skewed data may miss rare classes.
+- Research objective: Improve prediction of thyroid diagnostic categories.
+- Contribution: RF-based self-stacking with down-sampling and ML/DL/ensemble comparisons.
+- What problem it solves: Predicts thyroid diagnostic labels from UCI tabular data.
+
+## 3. Dataset
+- Source: UCI thyroid disease dataset.
+- Sample size: 9,172 records. Abstract says 30 features; data-description section says 31, unresolved in extract.
+- Patient/data type: Thyroid disease tabular records.
+- Target: Thyroid diagnosis class.
+- Classes: Abstract names primary hypothyroidism, increased binding protein, compensated hypothyroidism, and concurrent non-thyroidal illness; complete mapping not verified.
+- Train/test split: Exact holdout ratio not reported; K-fold cross-validation is reported.
+
+## 4. Variables & Feature Importance
+- Input features: Thyroid attributes (feature count inconsistently 30/31).
+- Target variable: Thyroid diagnosis.
+- Most important features: Not reported.
+- Feature selection method: Not reported as the core method.
+- Feature importance ranking: Not reported.
+- Why important: No feature-level ranking is presented in the abstract.
+
+## 5. Models & Method
+- Models used: RF self-stacking, conventional ML classifiers, deep neural networks, ensemble voting classifiers.
+- Proposed/best model: RF-based self-stacking.
+- Baselines: ML, DNN, and ensemble-voting alternatives.
+- Preprocessing: Down-sampling to reduce majority-class dominance.
+- Class balancing: Down-sampling; exact ratio not reported here.
+- Method: Train RF self-stacking and compare with alternatives and K-fold CV.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+RF self-stacking | 99.5% | 100% macro | 100% macro | 100% macro | Not reported
+
+- Best model: RF self-stacking.
+- Best result: 99.5% accuracy and 100% macro precision/recall/F1 in abstract.
+- Improvement over baseline: Exact numeric improvement not reported in abstract.
+- Authors' conclusion: Down-sampling with RF self-stacking is reported to perform strongly; K-fold results support the approach.
+
+## 7. What We Learned
+Directly relevant to thyroid tabular classification and class imbalance. Verify the 30/31-feature discrepancy, class encoding, and split details before reproduction. No contrastive learning is tested.
