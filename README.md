@@ -35,7 +35,7 @@ These areas may serve as contextual background, but they are not the primary met
 
 Contrastive learning may reduce performance loss when labeled thyroid records are limited and may improve minority-class separation. Any observed benefit will depend on clinically meaningful positive-pair construction, robust preprocessing, leakage control, class imbalance handling, and fair comparison with strong tree-based models.
 
-## Provisional Research Title
+## Draft Research Title
 
 **When Does Contrastive Representation Learning Help Thyroid Tabular Classification? A Leakage-Aware Evaluation of Label Efficiency, Minority-Class Detection, and Robustness Against Tuned Tree Ensembles**
 
@@ -210,6 +210,8 @@ PDF files and paper notes are intentionally excluded from Git tracking.
 
 - Literature review is in progress.
 - Core thyroid and tabular ML evidence has been collected.
+- The research-title draft is complete.
+- Model selection is complete.
 - Experiment implementation has not yet been finalized.
 - Dataset harmonization and leakage-safe split design are the next priorities.
 
