@@ -16,7 +16,7 @@ and model b is dissimilar
 
 this is we have to implement
 
-
+ 
 
 in contrastive learning data sample usually set as pairs
 

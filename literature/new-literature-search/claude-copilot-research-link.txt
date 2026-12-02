@@ -1,4 +1,4 @@
-Copilot-Response.txt
+
 
 1. Title: Explainable Machine Learning With Hybrid Feature Selection for Thyroid Disease Classification: A Case Study in Bangladesh
 Author: Md. Minhajul Abedin; Arka Chakraborty; Sawrav Das; Manoshi Das Turjo; Aditta Chowdhury; Mahdy Rahman Chowdhury
@@ -37,21 +37,6 @@ Link: https://arxiv.org/abs/2004.11362
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Claude-Response.txt
 
 1. Title: Contrastive Representation Learning on TabTransformer Latent Features for Imbalanced Post-Stroke mRS Classification
 Author: Moreno-García; Rodríguez Vico; López Batista; Muñoz Vicente; Sánchez-Hernández
