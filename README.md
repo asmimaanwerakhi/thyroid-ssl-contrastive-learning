@@ -167,6 +167,46 @@ Test full-label and reduced-label settings, for example 50%, 25%, 10%, and 5% of
 
 Accuracy alone is not sufficient for imbalanced thyroid datasets. Macro-F1 and minority-class recall should be interpreted alongside PR-AUC and calibration.
 
+## Selected Models and Planned Experiments
+
+The following models and architectures are selected for the planned experiments. This list describes the research design; implementation and evaluation are still pending.
+
+### Self-Supervised and Contrastive Models
+
+1. **SCARF** — self-supervised contrastive learning for tabular data
+2. **VIME** — self-supervised tabular learning
+3. **SubTab** — multi-view self-supervised representation learning
+4. **SAINT** — self-attention with contrastive pretraining for tabular data
+
+### Traditional Machine-Learning Baselines
+
+1. Random Forest (RF)
+2. XGBoost
+3. CatBoost
+
+### Supervised and Semi-Supervised Models
+
+1. Supervised MLP
+2. FixMatch — semi-supervised learning
+3. SupCon — supervised contrastive learning
+
+### Proposed Hybrid Model: ThyroSCARF-CB
+
+**ThyroSCARF-CB** combines a SCARF encoder with a CatBoost classifier:
+
+- Train a SCARF encoder to learn contrastive representations.
+- Extract learned embeddings for the downstream classification task.
+- Combine the embeddings with original input features where specified by the experiment.
+- Train CatBoost as the final classifier.
+
+### Hybrid Experiments
+
+| Experiment | Architecture |
+|---|---|
+| Hybrid-1 | SCARF + MLP |
+| Hybrid-2 | SCARF embeddings + CatBoost |
+| Hybrid-3 | Original features + SCARF embeddings + CatBoost |
+
 ## Leakage and Reproducibility Controls
 
 - Split by patient or patient identifier whenever available.
