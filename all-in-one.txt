@@ -1,0 +1,1851 @@
+# Paper 1 ? Why do tree-based models still outperform deep learning on typical tabular data?
+
+## 1. Abstract
+Faithful summary: The text benchmarks deep-learning and tree-based methods on 45 selected tabular datasets. Tree models remain state of the art on medium-sized datasets (about 10K samples). The authors identify robustness to irrelevant features, preserving feature orientation, and learning irregular functions as challenges for neural methods.
+Easy explanation: On many ordinary tables, a well-tuned tree can still beat a neural network.
+
+## 2. Research Problem
+- Problem: Whether deep learning is consistently superior on tabular data.
+- Existing limitations: Prior comparisons often lacked consistent data and tuning.
+- Research objective: Benchmark deep and tree-based methods and investigate their inductive biases.
+- Contribution: 45-dataset benchmark, tuning methodology, and raw baseline search results.
+- What problem it solves: Provides a comparable basis for evaluating tabular models.
+
+## 3. Dataset
+- Source: 45 reference datasets from varied domains; text says shared through OpenML.
+- Sample size: Varies; medium-sized is characterized as about 10K samples.
+- Patient/data type: General tabular data, not a thyroid cohort.
+- Target: Dataset-specific classification or regression targets.
+- Classes: Task-dependent; no single class set.
+- Train/test split: Dataset-specific; one universal ratio is not reported in the extracted text.
+
+## 4. Variables & Feature Importance
+- Input features: Heterogeneous tabular features.
+- Target variable: Varies by benchmark dataset.
+- Most important features: No shared ranking reported.
+- Feature selection method: No single method reported.
+- Feature importance ranking: Not reported.
+- Why important: Analysis emphasizes robustness to irrelevant features, orientation, and irregular functions.
+
+## 5. Models & Method
+- Models used: Neural methods including MLP/SAINT and tree methods including Random Forest/XGBoost; other deep methods are benchmarked.
+- Proposed/best model: No new classifier; tree methods lead overall on medium-sized data.
+- Baselines: Competing neural and tree-based learners.
+- Preprocessing: Standard benchmark preparation; details are dataset-specific.
+- Class balancing: No universal procedure reported.
+- Method: Benchmark with hyperparameter search and empirical analysis of model biases.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Benchmark comparison | Not reported | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Tree-based methods overall on medium-sized datasets; no single learner wins every task.
+- Best result: Trees remain state of the art around 10K samples; exact aggregate scores not reported in the abstract.
+- Improvement over baseline: No universal numeric improvement reported.
+- Authors' conclusion: Tabular neural networks should handle irrelevant features, preserve orientation, and learn irregular functions.
+
+## 7. What We Learned
+The benchmark motivates testing tabular neural methods against strong tree baselines. It has no thyroid-specific or contrastive experiment. Although the filename says supplement, the extracted text includes the title and abstract; claims here are limited to that text.
+
+
+
+
+
+# Paper 2 ? Thyroid Disease Prediction Using Selective Features and Machine Learning Techniques
+
+## 1. Abstract
+Faithful summary: This study evaluates feature engineering/selection with ML and DL for multi-category thyroid prediction. It compares forward selection, backward elimination, bidirectional elimination, and Extra Trees-based selection. The abstract reports about 0.99 accuracy for Random Forest with Extra Trees-selected features.
+Easy explanation: The authors try different ways of choosing thyroid-test columns, then compare classifiers.
+
+## 2. Research Problem
+- Problem: Thyroid prediction studies may use limited features, mostly binary targets, and weak validation.
+- Existing limitations: Feature selection and broader validation are underexplored.
+- Research objective: Evaluate feature-selection strategies with ML/DL classifiers.
+- Contribution: Compare several selectors and classifiers using test and cross-validation evaluation.
+- What problem it solves: Studies whether selecting variables can improve thyroid classification.
+
+## 3. Dataset
+- Source: UCI thyroid disease dataset.
+- Sample size: Dataset description says 9,172 observations/31 features. The train/test class-count table totals 1,774; the relationship is unclear in the extract.
+- Patient/data type: Thyroid clinical/lab records with mixed feature types.
+- Target: Thyroid diagnostic category.
+- Classes: Text discusses ten disease classes; split table shows five target codes. Post-processing class scope is unclear.
+- Train/test split: 80:20; 10-fold cross-validation is also reported.
+
+## 4. Variables & Feature Importance
+- Input features: 31 mixed-type thyroid attributes.
+- Target variable: Thyroid diagnosis.
+- Most important features: Complete final ranking not verified in the extracted text.
+- Feature selection method: Forward selection, backward elimination, bidirectional elimination, Extra Trees-based selection.
+- Feature importance ranking: Not reported as a complete ranking here.
+- Why important: Selection is used to reduce redundant variables and improve prediction.
+
+## 5. Models & Method
+- Models used: RF, GBM, Logistic Regression, AdaBoost, SVM, LSTM, CNN, and CNN-LSTM are named in the text.
+- Proposed/best model: Random Forest with Extra Trees-selected features.
+- Baselines: Other selector/model combinations and conventional/deep classifiers.
+- Preprocessing: Selects a subset of target classes; full preprocessing/count reconciliation is unclear.
+- Class balancing: A balanced/prepared dataset is described; exact balancing operation is not verified here.
+- Method: Compare feature selectors and classifiers on held-out data and with cross-validation.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Random Forest + Extra Trees selection | About 0.99 | Not reported | Not reported | Reported, exact value not reported | Not reported
+
+- Best model: Random Forest with Extra Trees-selected features.
+- Best result: About 0.99 accuracy; exact F1 value is not available in the abstract.
+- Improvement over baseline: No single numeric improvement reported in the available summary.
+- Authors' conclusion: Extra Trees selection with Random Forest gives strong thyroid-prediction performance.
+
+## 7. What We Learned
+Directly relevant to thyroid tabular ML: feature selection and validation choices matter. Resolve the sample/class-count discrepancy before reuse. Contrastive learning is not evaluated.
+
+
+
+
+
+# Paper 3 ? Comparison of thyroid hormones reference intervals based on thyroid antibody levels: A multicenter study
+
+## 1. Abstract
+Faithful summary: The study estimates reference intervals (RIs) for TSH, free T4, and free T3 by antibody status and analyzer using RefineR. RIs differ between antibody-positive and negative groups, particularly for TSH, and vary by sex and analyzer.
+Easy explanation: One lab's normal range may not suit every antibody group, sex, or analyzer.
+
+## 2. Research Problem
+- Problem: Reference intervals may not reflect differences by antibody status, sex, and analyzer.
+- Existing limitations: Manufacturer ranges may not be subgroup- or population-specific.
+- Research objective: Estimate analyzer-specific hormone RIs with and without antibody stratification.
+- Contribution: Multicenter comparison of antibody-stratified RIs using RefineR.
+- What problem it solves: Supports context-sensitive interpretation of thyroid lab results.
+
+## 3. Dataset
+- Source: Multicenter thyroid-function-test records described in the article.
+- Sample size: 9,828 participants (1,989 male; 7,839 female).
+- Patient/data type: Human clinical lab records; several analyzer kits are described.
+- Target: RIs for TSH, fT4, and fT3, estimated by antibody status.
+- Classes: Antibody-positive/negative and sex/analyzer subgroups; not a classification dataset.
+- Train/test split: Not applicable; this is RI estimation, not a train/test ML experiment.
+
+## 4. Variables & Feature Importance
+- Input features: TSH, fT4, fT3, thyroid antibody status, sex, and analyzer context.
+- Target variable: Estimated hormone reference intervals.
+- Most important features: No ranking; antibody status and demographic/analyzer strata are investigated.
+- Feature selection method: Not applicable/reported.
+- Feature importance ranking: Not applicable/reported.
+- Why important: Subgroup differences can affect interpretation of laboratory results.
+
+## 5. Models & Method
+- Models used: No predictive classifier; R and RefineR are used for RI estimation.
+- Proposed/best model: Not applicable.
+- Baselines: RIs estimated without antibody stratification are compared with stratified RIs.
+- Preprocessing: Participant screening and subgrouping are described.
+- Class balancing: Not applicable.
+- Method: Estimate central 95% hormone intervals by sex, antibody status, and analyzer.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Not a classification study | Not reported | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Not applicable.
+- Best result: Female Abbott TSH RI: Ab(+) 0.41?7.44 mU/L vs Ab(?) 0.24?3.50 mU/L; these are intervals, not model scores.
+- Improvement over baseline: Not applicable; interval differences are reported.
+- Authors' conclusion: Antibody status significantly affects thyroid hormone RIs, particularly TSH; further standardization is needed.
+
+## 7. What We Learned
+Relevant to thyroid lab interpretation and cohort construction, but it does not train a tabular ML or contrastive model. Analyzer and subgroup context may matter when harmonizing features.
+
+
+
+
+
+# Paper 4 ? Development and preliminary validation of a machine learning system for thyroid dysfunction diagnosis based on routine laboratory tests
+
+## 1. Abstract
+Faithful summary: Using records and checkup data from four Japanese hospitals, the authors develop models to distinguish hyperthyroidism and hypothyroidism from controls using routine lab tests. Cross-validation and external evaluation report AUROC 93.8% and 90.9%, respectively. Feature analysis identifies routine blood measures associated with each model. Prospective validation is still needed.
+Easy explanation: Routine lab results may help flag thyroid dysfunction, but more clinical testing is needed before deployment.
+
+## 2. Research Problem
+- Problem: Many people with thyroid dysfunction are overlooked.
+- Existing limitations: Screening may miss cases; clinical deployment needs further validation.
+- Research objective: Build and preliminarily validate hyper- and hypothyroidism screening models.
+- Contribution: Multi-hospital development, external evaluation, and feature-importance analysis.
+- What problem it solves: Tests whether routine labs can support thyroid dysfunction screening.
+
+## 3. Dataset
+- Source: Electronic medical records/checkup data from four hospitals in Japan.
+- Sample size: Not reported in the abstract excerpt.
+- Patient/data type: Patients and control subjects; ages 13?88 are described.
+- Target: Separate hyperthyroidism and hypothyroidism classification against controls.
+- Classes: Hyperthyroidism, hypothyroidism, control across separate verification tasks.
+- Train/test split: Cross-validation plus external hospital evaluation; exact ratio not reported here.
+
+## 4. Variables & Feature Importance
+- Input features: Routine laboratory tests and thyroid function tests.
+- Target variable: Hyperthyroidism or hypothyroidism versus control.
+- Most important features: Hyperthyroidism: S-Cr, MCV, total cholesterol. Hypothyroidism: S-Cr, LDH, total cholesterol.
+- Feature selection method: Feature-importance analysis; separate selector not reported.
+- Feature importance ranking: Three most associated features named for each model; complete ranking not provided here.
+- Why important: Supports interpretation of screening signals beyond thyroid tests alone.
+
+## 5. Models & Method
+- Models used: GBDT, SVM, logistic regression, ANN.
+- Proposed/best model: No single algorithm designated best in the abstract.
+- Baselines: Four listed algorithms and alternate institution/input/labeling setups.
+- Preprocessing: Records harmonized across hospitals; random undersampling of controls described.
+- Class balancing: Random undersampling of the control group.
+- Method: Train separate disease-versus-control classifiers, evaluate by CV/external data, inspect feature importance.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Hyperthyroidism model | Not reported | Not reported | Not reported | Not reported | 0.938
+Hypothyroidism model | Not reported | Not reported | Not reported | Not reported | 0.909
+
+- Best model: A single winning algorithm is not identified in the abstract.
+- Best result: AUROC 0.938 for hyperthyroidism and 0.909 for hypothyroidism.
+- Improvement over baseline: No single numeric comparison reported.
+- Authors' conclusion: Routine lab-based ML has screening potential; prospective clinical validation is required.
+
+## 7. What We Learned
+Directly relevant to thyroid tabular ML: non-thyroid routine labs may carry signal, and external validation matters. No contrastive-learning method is tested.
+
+
+
+
+
+
+# Paper 5 ? Semi-Supervised Machine Learning Approaches for Thyroid Disease Prediction and its Integration With the Internet of Everything
+
+## 1. Abstract
+Faithful summary: The study explores semi-supervised learning for thyroid disorders, treating initially normal-labeled subjects as unlabeled to address subtle cases. FixMatch, co-training, and self-training are compared with supervised Naive Bayes and logistic regression. FixMatch reports accuracy 0.9054, sensitivity 0.9494, NPV 0.9365, and F1 0.9146.
+Easy explanation: The method learns from records without labels as well as labeled records.
+
+## 2. Research Problem
+- Problem: Some thyroid disorders may be missed when conventional tests appear normal.
+- Existing limitations: Diagnosis and fully supervised learning depend on existing labels.
+- Research objective: Use unlabeled normal-labeled records to improve thyroid prediction.
+- Contribution: Semi-supervised comparisons and a proposed IoE integration framework.
+- What problem it solves: Tests whether unlabeled patient data can help identify thyroid disorders.
+
+## 3. Dataset
+- Source: UCI thyroid dataset.
+- Sample size: 7,200 patients, 21 features.
+- Patient/data type: Thyroid records with demographic, treatment, and clinical test variables.
+- Target: Thyroid status.
+- Classes: Normal 166, hyperthyroidism 368, hypothyroidism 6,666; initially normal labels are withheld for the semi-supervised setup.
+- Train/test split: Labeled data split into training and test; exact ratio not reported in the extract.
+
+## 4. Variables & Feature Importance
+- Input features: 21 thyroid variables, including age, sex, treatment history, and clinical test results.
+- Target variable: Thyroid status.
+- Most important features: Not reported.
+- Feature selection method: None; authors state feature selection/reduction was not applied.
+- Feature importance ranking: Not reported.
+- Why important: Features are used jointly; no ranking is supplied.
+
+## 5. Models & Method
+- Models used: FixMatch, co-training, self-training, Naive Bayes, logistic regression.
+- Proposed/best model: FixMatch.
+- Baselines: Supervised Naive Bayes/logistic regression and other semi-supervised methods.
+- Preprocessing: Data reported complete and normalized; normal-subject labels withheld.
+- Class balancing: No balancing procedure reported; raw counts are highly skewed.
+- Method: Compare supervised and semi-supervised learning using labeled/unlabeled data.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+FixMatch | 0.9054 | Not reported (NPV 0.9365 reported) | 0.9494 sensitivity | 0.9146 | Not reported
+
+- Best model: FixMatch among compared approaches.
+- Best result: Accuracy 0.9054, sensitivity 0.9494, NPV 0.9365, F1 0.9146.
+- Improvement over baseline: Outperforms traditional supervised approaches across several metrics; numeric delta not reported.
+- Authors' conclusion: Semi-supervised learning may support early detection; an IoE framework is proposed.
+
+## 7. What We Learned
+Relevant to limited-label thyroid learning and class imbalance. The semi-supervised setup complements contrastive learning conceptually but does not use a contrastive objective.
+
+
+
+
+# Paper 6 ? Contrastive Representation Learning on TabTransformer Latent Features for Imbalanced Post-Stroke mRS Classification
+
+## 1. Abstract
+Faithful summary: The study predicts post-stroke outcome from clinical tables with a TabTransformer encoder, supervised contrastive learning, and focal loss. Without resampling, it reports accuracy 0.92, macro-F1 0.80, and minority-class precision/recall 0.67/0.64.
+Easy explanation: Contrastive learning separates outcome representations while focal loss emphasizes rare unfavorable cases.
+
+## 2. Research Problem
+- Problem: Heterogeneous clinical data and imbalanced outcomes make minority cases hard to identify.
+- Existing limitations: Models may favor majority classes; resampling changes the data distribution.
+- Research objective: Improve prediction without resampling.
+- Contribution: TabTransformer latent features with supervised contrastive learning and focal loss.
+- What problem it solves: Predicts favorable versus unfavorable post-stroke function from clinical tabular data.
+
+## 3. Dataset
+- Source: Retrospective University Hospital of Salamanca and Salamanca 112 records, 2016?2019.
+- Sample size: 1,531 patients after quality screening.
+- Patient/data type: Ischemic stroke records; 16 predictors and one outcome.
+- Target: Binary modified Rankin Scale outcome.
+- Classes: Favorable mRS 0?2: 1,339 (87.45%); unfavorable mRS 3?6: 192 (12.54%).
+- Train/test split: Stratified 5-fold CV; each fold is test, remaining data split 80% train/20% validation.
+
+## 4. Variables & Feature Importance
+- Input features: 16 clinical predictors spanning demographics, neurological assessment, and medical history/management.
+- Target variable: Binary mRS outcome (mRS_BIN).
+- Most important features: No ranking reported.
+- Feature selection method: Not reported.
+- Feature importance ranking: Not reported.
+- Why important: Encoder represents heterogeneous patient information; no individual-feature explanation verified.
+
+## 5. Models & Method
+- Models used: TabTrans-SCL and compared tabular/deep and tree models, including XGBoost, LightGBM, Random Forest.
+- Proposed/best model: TabTransformer + Supervised Contrastive Learning + Focal Loss (TabTrans-SCL).
+- Baselines: Alternative neural/tabular and gradient-boosting/tree approaches.
+- Preprocessing: Clinical records screened for inconsistencies; detailed encoding/scaling should be checked in the paper.
+- Class balancing: No resampling; focal loss handles imbalance in the objective.
+- Method: Learn latent patient representations contrastively and classify with an imbalance-aware focal-loss objective.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+TabTrans-SCL | 0.92 | 0.67 (minority) | 0.64 (minority) | 0.80 macro-F1 | Not reported
+
+- Best model: TabTrans-SCL among compared models.
+- Best result: Accuracy 0.92, macro-F1 0.80, minority precision 0.67 and recall 0.64.
+- Improvement over baseline: Abstract reports better balance of metrics; exact delta not reported.
+- Authors' conclusion: Improves minority-outcome identification while maintaining overall performance.
+
+## 7. What We Learned
+A direct example of supervised contrastive learning on imbalanced clinical tables. The endpoint is stroke, not thyroid disease; transfer to thyroid tasks remains unverified.
+
+
+
+
+
+
+
+
+
+# Paper 7 ? Supervised Contrastive Learning
+
+## 1. Abstract
+Faithful summary: The paper extends batch contrastive learning to supervised representations: same-class examples are drawn together and different-class examples separated. It compares two SupCon formulations and reports 81.4% ImageNet top-1 with ResNet-200, 0.8 percentage points above the best number cited for that architecture.
+Easy explanation: Class labels teach an encoder which examples should have similar representations.
+
+## 2. Research Problem
+- Problem: Use labels more effectively for supervised representation learning.
+- Existing limitations: Earlier contrastive losses may not use class labels in this manner.
+- Research objective: Adapt batch contrastive learning to full supervision and compare loss formulations.
+- Contribution: SupCon objectives and tests of accuracy, robustness, stability, and transfer.
+- What problem it solves: Learns class-separable image representations.
+
+## 3. Dataset
+- Source: ImageNet and other image datasets mentioned in the paper.
+- Sample size: Not reported in abstract excerpt.
+- Patient/data type: Image classification, not patient tabular records.
+- Target: Image class labels.
+- Classes: Dataset-defined image classes; exact counts not reported here.
+- Train/test split: Standard image benchmark protocol; exact ratios not reported in abstract.
+
+## 4. Variables & Feature Importance
+- Input features: Image pixels/learned image embeddings.
+- Target variable: Image category.
+- Most important features: Not reported; no clinical variable ranking.
+- Feature selection method: Not applicable/reported.
+- Feature importance ranking: Not reported.
+- Why important: Loss shapes representations based on class membership.
+
+## 5. Models & Method
+- Models used: ResNet variants, including ResNet-200.
+- Proposed/best model: Supervised Contrastive (SupCon) loss.
+- Baselines: Cross-entropy and established contrastive/triplet/N-pairs losses.
+- Preprocessing: Image augmentation; further details are outside the abstract.
+- Class balancing: Not reported.
+- Method: Train embeddings so same-class examples attract and different-class examples repel.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+ResNet-200 + SupCon (ImageNet top-1) | 81.4% | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Authors identify a best SupCon formulation; specific formulation not summarized here.
+- Best result: 81.4% ImageNet top-1, 0.8 percentage points above cited ResNet-200 result.
+- Improvement over baseline: 0.8 percentage points in that comparison; other experiments report consistent advantages over cross-entropy.
+- Authors' conclusion: SupCon improves image accuracy, corruption robustness, and hyperparameter stability.
+
+## 7. What We Learned
+SupCon is a general representation-learning objective that may be adapted to tabular data. Evidence here is from images, not thyroid records, and does not establish clinical-tabular performance.
+
+
+
+
+
+
+
+# Paper 8 ? SSC: The novel self-stack ensemble model for thyroid disease prediction
+
+## 1. Abstract
+Faithful summary: The study uses UCI thyroid data, down-samples majority classes, and proposes a Random-Forest-based self-stacking classifier. The abstract reports 99.5% accuracy and 100% macro precision, recall, and F1 for the named diagnoses.
+Easy explanation: Reduce majority examples, then combine Random Forest predictions in a stacking approach.
+
+## 2. Research Problem
+- Problem: Imbalanced thyroid labels can make minority diagnoses difficult to detect.
+- Existing limitations: Models trained on skewed data may miss rare classes.
+- Research objective: Improve prediction of thyroid diagnostic categories.
+- Contribution: RF-based self-stacking with down-sampling and ML/DL/ensemble comparisons.
+- What problem it solves: Predicts thyroid diagnostic labels from UCI tabular data.
+
+## 3. Dataset
+- Source: UCI thyroid disease dataset.
+- Sample size: 9,172 records. Abstract says 30 features; data-description section says 31, unresolved in extract.
+- Patient/data type: Thyroid disease tabular records.
+- Target: Thyroid diagnosis class.
+- Classes: Abstract names primary hypothyroidism, increased binding protein, compensated hypothyroidism, and concurrent non-thyroidal illness; complete mapping not verified.
+- Train/test split: Exact holdout ratio not reported; K-fold cross-validation is reported.
+
+## 4. Variables & Feature Importance
+- Input features: Thyroid attributes (feature count inconsistently 30/31).
+- Target variable: Thyroid diagnosis.
+- Most important features: Not reported.
+- Feature selection method: Not reported as the core method.
+- Feature importance ranking: Not reported.
+- Why important: No feature-level ranking is presented in the abstract.
+
+## 5. Models & Method
+- Models used: RF self-stacking, conventional ML classifiers, deep neural networks, ensemble voting classifiers.
+- Proposed/best model: RF-based self-stacking.
+- Baselines: ML, DNN, and ensemble-voting alternatives.
+- Preprocessing: Down-sampling to reduce majority-class dominance.
+- Class balancing: Down-sampling; exact ratio not reported here.
+- Method: Train RF self-stacking and compare with alternatives and K-fold CV.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+RF self-stacking | 99.5% | 100% macro | 100% macro | 100% macro | Not reported
+
+- Best model: RF self-stacking.
+- Best result: 99.5% accuracy and 100% macro precision/recall/F1 in abstract.
+- Improvement over baseline: Exact numeric improvement not reported in abstract.
+- Authors' conclusion: Down-sampling with RF self-stacking is reported to perform strongly; K-fold results support the approach.
+
+## 7. What We Learned
+Directly relevant to thyroid tabular classification and class imbalance. Verify the 30/31-feature discrepancy, class encoding, and split details before reproduction. No contrastive learning is tested.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Copilot:
+
+
+# Paper 9 ? A Transparent AI-Driven Multiclass Decision Support System for Thyroid Risk Prediction Using Machine Learning and Deep Learning Approaches
+
+## 1. Abstract
+Faithful summary: The paper proposes an interpretable thyroid workflow using 9,172 records and 31 features, feature selection, ML/DL, SHAP, and LIME. The abstract reports Gradient Boosting as most accurate at 0.97.
+Easy explanation: Predict thyroid categories and show which measurements influenced each prediction.
+
+## 2. Research Problem
+- Problem: Need accurate, interpretable thyroid prediction across diagnostic categories.
+- Existing limitations: Complex datasets and black-box predictions can hinder clinical use.
+- Research objective: Evaluate ML/DL classifiers with selection and explainability.
+- Contribution: Feature-selection comparisons plus global SHAP and local LIME explanations.
+- What problem it solves: Supports transparent multiclass thyroid-risk prediction.
+
+## 3. Dataset
+- Source: Kaggle thyroid disease dataset.
+- Sample size: 9,172 samples, 31 features.
+- Patient/data type: Mixed Boolean, numeric, and string thyroid records.
+- Target: Thyroid diagnostic category.
+- Classes: Abstract says five categories; detailed mapping lists multiple subdiagnoses, so exact encoding is not reconciled here.
+- Train/test split: Not reported in the extracted abstract/verified dataset section.
+
+## 4. Variables & Feature Importance
+- Input features: Thyroid attributes including age, sex, treatment/history indicators, and lab measurements.
+- Target variable: Thyroid diagnosis category.
+- Most important features: SHAP/LIME used; complete ranking not verified in extracted abstract.
+- Feature selection method: Extra Trees Classifier, Mutual Information, Recursive Feature Elimination.
+- Feature importance ranking: Not reported as a complete verified ordering here.
+- Why important: Selectors reduce dimensionality; SHAP explains global influence and LIME individual predictions.
+
+## 5. Models & Method
+- Models used: ML and DL classifiers; Gradient Boosting explicitly has top accuracy.
+- Proposed/best model: Gradient Boosting.
+- Baselines: Other evaluated ML/DL models; complete list not verified in abstract.
+- Preprocessing: Mixed-type data and initial class imbalance described; exact encoding/imputation not summarized.
+- Class balancing: Initial data imbalanced; balancing procedure not verified.
+- Method: Compare models/selectors, then explain predictions with SHAP and LIME.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Gradient Boosting | 0.97 | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Gradient Boosting.
+- Best result: Accuracy 0.97, as reported in abstract.
+- Improvement over baseline: Numeric improvement not reported in extracted abstract.
+- Authors' conclusion: Workflow aims to combine predictive accuracy and transparent clinical explanations.
+
+## 7. What We Learned
+Directly relevant to thyroid tabular ML, feature selection, and explainability. Extracted text does not report contrastive learning; class coding and evaluation split should be checked before cross-study comparison.
+
+
+
+
+
+
+
+
+
+
+
+# Paper 10 ? Supervised Contrastive Learning
+
+## 1. Abstract
+Faithful summary: The paper extends batch contrastive learning to supervised representations: same-class examples are drawn together and different-class examples separated. It compares two SupCon formulations and reports 81.4% ImageNet top-1 with ResNet-200, 0.8 percentage points above the best number cited for that architecture.
+Easy explanation: Class labels teach an encoder which examples should have similar representations.
+
+## 2. Research Problem
+- Problem: Use labels more effectively for supervised representation learning.
+- Existing limitations: Earlier contrastive losses may not use class labels in this manner.
+- Research objective: Adapt batch contrastive learning to full supervision and compare loss formulations.
+- Contribution: SupCon objectives and tests of accuracy, robustness, stability, and transfer.
+- What problem it solves: Learns class-separable image representations.
+
+## 3. Dataset
+- Source: ImageNet and other image datasets mentioned in the paper.
+- Sample size: Not reported in abstract excerpt.
+- Patient/data type: Image classification, not patient tabular records.
+- Target: Image class labels.
+- Classes: Dataset-defined image classes; exact counts not reported here.
+- Train/test split: Standard image benchmark protocol; exact ratios not reported in abstract.
+
+## 4. Variables & Feature Importance
+- Input features: Image pixels/learned image embeddings.
+- Target variable: Image category.
+- Most important features: Not reported; no clinical variable ranking.
+- Feature selection method: Not applicable/reported.
+- Feature importance ranking: Not reported.
+- Why important: Loss shapes representations based on class membership.
+
+## 5. Models & Method
+- Models used: ResNet variants, including ResNet-200.
+- Proposed/best model: Supervised Contrastive (SupCon) loss.
+- Baselines: Cross-entropy and established contrastive/triplet/N-pairs losses.
+- Preprocessing: Image augmentation; further details are outside the abstract.
+- Class balancing: Not reported.
+- Method: Train embeddings so same-class examples attract and different-class examples repel.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+ResNet-200 + SupCon (ImageNet top-1) | 81.4% | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Authors identify a best SupCon formulation; specific formulation not summarized here.
+- Best result: 81.4% ImageNet top-1, 0.8 percentage points above cited ResNet-200 result.
+- Improvement over baseline: 0.8 percentage points in that comparison; other experiments report consistent advantages over cross-entropy.
+- Authors' conclusion: SupCon improves image accuracy, corruption robustness, and hyperparameter stability.
+
+## 7. What We Learned
+SupCon may be adapted to tabular data, but this evidence is from images, not thyroid records, and does not establish clinical-tabular performance.
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Paper 11 ? VIME: Extending the Success of Self- and Semi-supervised Learning to Tabular Domain (Supplementary Materials)
+
+## 1. Abstract
+No abstract is present in this extracted supplementary file. Faithful summary: It provides VIME diagrams, dataset descriptions, additional experiments/ablations, baselines, and implementation/hyperparameter discussion for self- and semi-supervised tabular learning.
+Easy explanation: VIME masks/corrupts table entries and trains a model to recover useful information.
+
+## 2. Research Problem
+- Problem: Use unlabeled tabular data to learn representations and improve prediction with limited labels.
+- Existing limitations: The supplement discusses a need for effective self/semi-supervised methods for tables.
+- Research objective: Document VIME datasets, additional analyses, and implementation.
+- Contribution: Supplementary data descriptions, ablations, and model analyses; this is not the full primary paper.
+- What problem it solves: Provides support material for self/semi-supervised learning on tables.
+
+## 3. Dataset
+- Source: 11 datasets: six genomics, two clinical prostate-cancer datasets (UK/US), and three public datasets (UCI Income, MNIST, UCI Blog).
+- Sample size: Varies; supplement lists UK 10,086, US 240,486, Income 48,842, MNIST 70,000, Blog 60,021.
+- Patient/data type: Genomic data, prostate-cancer records, public tabular and image data.
+- Target: Dataset-specific; UK clinical task uses treatment information as label; others vary.
+- Classes: Dataset/task-dependent; no shared class set.
+- Train/test split: Varies. Supplement describes 10% test for genomics, 50% test for UK clinical data, separate supplied splits for public data; US clinical data used as unlabeled in the described setup.
+
+## 4. Variables & Feature Importance
+- Input features: Dataset-specific genomic/tabular features; UK clinical data include age, PSA, cancer stages, and other variables.
+- Target variable: Dataset-specific (treatment label for UK task is explicit).
+- Most important features: No shared ranking reported.
+- Feature selection method: No common method reported.
+- Feature importance ranking: Not reported.
+- Why important: Pretext tasks use feature and mask information; no clinical ranking is supplied.
+
+## 5. Models & Method
+- Models used: VIME self/semi-supervised frameworks; additional self-supervised baselines are compared.
+- Proposed/best model: VIME, as described in the supplement.
+- Baselines: Includes Split-brain and SimCLR; other comparisons are dataset-specific.
+- Preprocessing: Feature corruption/masking; dataset-specific preparation and hyperparameters.
+- Class balancing: No universal procedure reported.
+- Method: Estimate corrupted feature values and mask vectors; semi-supervised setup incorporates unlabeled data.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+Supplementary metrics | Not reported in extract | Not reported | Not reported | Not reported | Not reported
+
+- Best model: Not established by this supplement alone.
+- Best result: No complete numeric score table recoverable from the extracted text; figures/tables are referenced.
+- Improvement over baseline: Not reported numerically in text inspected.
+- Authors' conclusion: This file documents additional experiments/analyses; primary-paper conclusions are not reproduced here.
+
+## 7. What We Learned
+VIME is relevant as tabular self/semi-supervised pretraining, but this is supplementary material and not a thyroid study. Masking/reconstruction may inform tabular representation learning; no thyroid-specific effect is shown.
+
+
+
+# Paper 12 ? SubTab: Subsetting Features of Tabular Data for Self-Supervised Representation Learning
+
+## 1. Abstract
+Faithful summary: SubTab turns tabular representation learning into a multi-view task by dividing features into subsets and reconstructing full data from partial-feature views. At test time it aggregates subset representations through collaborative inference. The abstract reports 98.31% accuracy on MNIST in tabular form and improvement over baselines on three other real-world datasets.
+Easy explanation: Train on different groups of columns and combine their representations to describe each row.
+
+## 2. Research Problem
+- Problem: Effective augmentations for unlabeled tabular data are hard to design.
+- Existing limitations: Image/audio/text augmentations exploit structure that may not exist in tables.
+- Research objective: Learn useful tabular representations from feature subsets.
+- Contribution: Multi-view SubTab framework and collaborative inference.
+- What problem it solves: Self-supervised representation learning when labels are limited or absent.
+
+## 3. Dataset
+- Source: MNIST represented as tabular features and three other real-world datasets.
+- Sample size: Not reported in the abstract excerpt.
+- Patient/data type: Tabular benchmarks; three real-world datasets are not identified in the abstract.
+- Target: Dataset-specific classification labels in accuracy experiments.
+- Classes: Dataset-dependent; exact classes not reported here.
+- Train/test split: Test-set accuracy reported; exact split details not given in abstract.
+
+## 4. Variables & Feature Importance
+- Input features: Tabular columns divided into subsets.
+- Target variable: Dataset-specific downstream classification label.
+- Most important features: Not reported.
+- Feature selection method: Feature subsetting is the representation strategy, not supervised ranking.
+- Feature importance ranking: Not reported.
+- Why important: Multiple partial views are combined to capture latent information.
+
+## 5. Models & Method
+- Models used: SubTab and autoencoder/self-supervised baselines.
+- Proposed/best model: SubTab framework.
+- Baselines: Autoencoders and other self-supervised models using the same architecture.
+- Preprocessing: Feature subsets and tested noise types; swap-noise improved reported performance.
+- Class balancing: Not reported.
+- Method: Reconstruct data from feature subsets, learn multi-view latent representations, aggregate at inference.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+SubTab (MNIST tabular setting) | 98.31% | Not reported | Not reported | Not reported | Not reported
+
+- Best model: SubTab in reported comparisons; abstract highlights MNIST.
+- Best result: 98.31% accuracy on MNIST; abstract says it beats baselines on three other datasets without giving scores.
+- Improvement over baseline: Qualitative on the other datasets; exact deltas not reported in abstract.
+- Authors' conclusion: Feature-subset multi-view learning can produce useful tabular representations.
+
+## 7. What We Learned
+SubTab uses multiple column views rather than image-style augmentations. It is methodologically relevant to thyroid tables, but the extracted abstract gives no thyroid-specific result or contrastive loss.
+
+
+
+
+
+
+
+
+
+
+
+
+# Paper 13 ? SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-Training
+
+## 1. Abstract
+Faithful summary: SAINT applies attention across rows and columns, uses an enhanced embedding, and studies contrastive self-supervised pretraining when labels are scarce. Across 30 benchmark datasets spanning regression, binary classification, and multiclass classification, it improves on prior deep methods and is competitive on average with gradient-boosting methods.
+Easy explanation: SAINT attends to feature relationships and row relationships, with optional contrastive pretraining.
+
+## 2. Research Problem
+- Problem: Neural networks have difficulty matching strong classical models on tabular data.
+- Existing limitations: Tabular columns are heterogeneous and row relationships may be useful.
+- Research objective: Develop a tabular architecture and pretraining method.
+- Contribution: Row/column attention, enhanced embeddings, and contrastive pretraining.
+- What problem it solves: Improves tabular prediction and learning when labels are scarce.
+
+## 3. Dataset
+- Source: 30 benchmark datasets.
+- Sample size: Varies; no single size reported in abstract.
+- Patient/data type: General tabular data; abstract does not isolate a clinical cohort.
+- Target: Dataset-specific regression or classification target.
+- Classes: Binary and multiclass tasks; classes vary by dataset.
+- Train/test split: Dataset-specific benchmark splits; no universal ratio in abstract.
+
+## 4. Variables & Feature Importance
+- Input features: Heterogeneous tabular columns; row context also enters attention.
+- Target variable: Dataset-specific prediction target.
+- Most important features: No common ranking reported.
+- Feature selection method: Not reported.
+- Feature importance ranking: Not reported.
+- Why important: Attention models cross-feature and inter-row context.
+
+## 5. Models & Method
+- Models used: SAINT; deep-learning baselines and XGBoost, CatBoost, LightGBM comparisons.
+- Proposed/best model: SAINT with optional contrastive pretraining.
+- Baselines: Prior deep networks and gradient-boosting methods.
+- Preprocessing: Enhanced feature embeddings; further details are dataset-specific.
+- Class balancing: No general procedure reported.
+- Method: Column attention plus intersample row attention; contrastive self-supervised pretraining evaluated for scarce labels.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+30-dataset benchmark | Not reported | Not reported | Not reported | Not reported | Not reported
+
+- Best model: SAINT improves over prior deep methods and is competitive with gradient boosting on average; no single score given in abstract.
+- Best result: Exact numeric metrics not reported in abstract.
+- Improvement over baseline: Qualitative average improvement; no numeric delta verified.
+- Authors' conclusion: Hybrid row/column attention and contrastive pretraining are promising for tabular learning.
+
+## 7. What We Learned
+SAINT is relevant to tabular representation learning and includes contrastive pretraining, but the provided abstract gives no thyroid-specific results. It motivates row-context and feature-attention baselines for thyroid datasets.
+
+
+
+
+
+
+
+
+
+# Paper 14 ? SCARF: Self-Supervised Contrastive Learning using Random Feature Corruption
+
+## 1. Abstract
+Faithful summary: SCARF creates contrastive views by corrupting a random subset of features and pretrains deep networks on 69 OpenML-CC18 real-world classification datasets. The abstract reports benefits in fully supervised, noisy-label, and semi-supervised settings and says SCARF outperforms alternatives such as autoencoders.
+Easy explanation: Replace some columns with sampled values to create a second view, then learn that both views describe the same row.
+
+## 2. Research Problem
+- Problem: Contrastive learning is less developed for real-world tabular data.
+- Existing limitations: Vision/language approaches are domain-specific; labels may be scarce or noisy.
+- Research objective: Create a broadly applicable tabular contrastive pretraining method.
+- Contribution: Random-feature-corruption views and evaluation on 69 benchmark datasets.
+- What problem it solves: Learns tabular representations from unlabeled data for downstream classification.
+
+## 3. Dataset
+- Source: OpenML-CC18 benchmark.
+- Sample size: 69 real-world tabular classification datasets; per-dataset counts not reported in abstract.
+- Patient/data type: General tabular classification data, not specifically thyroid cohorts.
+- Target: Dataset-specific classification label.
+- Classes: Dataset-dependent; exact class counts vary.
+- Train/test split: Dataset-specific benchmark splits; exact ratio not reported in abstract.
+
+## 4. Variables & Feature Importance
+- Input features: Tabular feature columns.
+- Target variable: Dataset-specific class label.
+- Most important features: No common ranking reported.
+- Feature selection method: Random feature corruption is augmentation, not a feature-ranking selector.
+- Feature importance ranking: Not reported.
+- Why important: Corruption supplies alternative views for contrastive pretraining.
+
+## 5. Models & Method
+- Models used: Deep networks pretrained with SCARF; comparisons include autoencoders and other strategies.
+- Proposed/best model: SCARF pretraining.
+- Baselines: Autoencoders and alternative representation-learning approaches.
+- Preprocessing: Corrupt a random subset of features to construct views.
+- Class balancing: No general procedure reported.
+- Method: Contrastive pretraining followed by supervised classification; tested with label noise and limited labels.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+SCARF benchmark | Absolute values not reported | Not reported | Not reported | Not reported | Not reported
+
+- Best model: SCARF generally outperforms evaluated alternatives in reported comparisons.
+- Best result: Extracted text reports roughly 1?2% relative gain across the board, not absolute values.
+- Improvement over baseline: 1?2% relative gain reported; exact per-dataset values not in abstract.
+- Authors' conclusion: Random feature corruption is a simple contrastive strategy that helps tabular classification, including with noisy or limited labels.
+
+## 7. What We Learned
+Directly relevant to tabular contrastive learning; its corruption augmentation could be tested on thyroid data. The benchmark is not thyroid-specific, and transfer is unverified.
+
+
+
+
+
+
+
+
+
+
+# Paper 15 ? Explainable Machine Learning With Hybrid Feature Selection for Thyroid Disease Classification: A Case Study in Bangladesh
+
+## 1. Abstract
+Faithful summary: The study analyzes 348 NINMAS patient records from Dhaka (October?December 2024). It evaluates classifiers for five thyroid-status classes with a 70:30 patient-disjoint split and stratified cross-validation. CatBoost and Bagging Ensemble report 96.15% test accuracy; macro-F1 is 94.90%.
+Easy explanation: Test classifiers on a small local thyroid cohort and explain which lab measurements influence predictions.
+
+## 2. Research Problem
+- Problem: Support accurate, interpretable thyroid diagnosis in a local clinical setting.
+- Existing limitations: Benchmark-only models may not reflect local patient data; multiclass states are challenging.
+- Research objective: Evaluate ML models and hybrid feature selection on local records.
+- Contribution: Patient-disjoint evaluation, hybrid feature selection, SHAP/LIME interpretation.
+- What problem it solves: Classifies euthyroid, overt, and subclinical thyroid states.
+
+## 3. Dataset
+- Source: National Institute of Nuclear Medicine and Allied Sciences (NINMAS), Dhaka, Bangladesh.
+- Sample size: 348 records, October?December 2024.
+- Patient/data type: Patient records with thyroid-test and clinical data.
+- Target: Thyroid diagnostic status.
+- Classes: Euthyroid 217; clinical hyperthyroid 51; subclinical hyperthyroid 33; clinical hypothyroid 28; subclinical hypothyroid 19.
+- Train/test split: 70% train/30% test; 10-fold stratified CV on training data; patient-disjoint partitioning reported.
+
+## 4. Variables & Feature Importance
+- Input features: Clinical/laboratory features; interpretability analysis highlights TSH and free thyroxine.
+- Target variable: Five-class thyroid status.
+- Most important features: TSH and free thyroxine are highlighted; full ordering not verified here.
+- Feature selection method: Hybrid Variance Threshold and Mutual Information Gain (VT + MIG).
+- Feature importance ranking: Full ranking not reported in abstract excerpt.
+- Why important: Feature reduction is intended to improve interpretability without sacrificing accuracy; SHAP/LIME explain model behavior.
+
+## 5. Models & Method
+- Models used: Conventional and ensemble classifiers, including CatBoost and Bagging Ensemble.
+- Proposed/best model: CatBoost and Bagging Ensemble tie at the reported test accuracy.
+- Baselines: Other conventional/ensemble algorithms; complete list not given here.
+- Preprocessing: Exploratory analysis and feature engineering; details are dataset-specific.
+- Class balancing: Not reported in abstract excerpt.
+- Method: Multiclass evaluation with hybrid feature selection, stratified CV, patient-disjoint testing, and XAI.
+
+## 6. Results
+Model | Accuracy | Precision | Recall | F1 | AUC
+CatBoost / Bagging Ensemble | 96.15% | Not reported | Not reported | 94.90% macro-F1 | Not reported
+
+- Best model: CatBoost and Bagging Ensemble tie at reported test accuracy.
+- Best result: Accuracy 96.15%; macro-F1 94.90%; weighted-F1 96.09% also reported.
+- Improvement over baseline: No single numeric delta reported.
+- Authors' conclusion: Hybrid selection and explainability support accurate, interpretable multiclass classification; broader clinical conclusions are not verified here.
+
+## 7. What We Learned
+Directly relevant to thyroid tabular ML: local patient records, multiple classes, and a patient-disjoint test. The cohort is modest and no contrastive learning is tested, so generalization to other populations/SSL methods is unverified.
+
+
+
+
+
+all md files
+
+
+# Paper 1: Analysis and Interpretability of Machine Learning Models to Classify Thyroid Disease
+
+### Problems Addressed by the Research
+
+1. **Class Imbalance:** Addressed the imbalance between normal and thyroid-affected patients using cluster-based hybrid data balancing techniques (K-means + SMOTE + ENN and K-means + SMOTE + KNN).
+
+2. **Black-box Model Interpretability:** Addressed the lack of transparency in ML-based thyroid diagnosis using SHAP and Shapash for global and local explanations.
+
+3. **Lack of Expert Validation:** Addressed the gap between AI-generated explanations and medical knowledge by comparing XAI-based feature importance with opinions collected from doctors and medical students.
+
+## 1. Abstract
+Thyroid disease classification plays a crucial role in early diagnosis and effective treatment of thyroid disorders. Machine learning (ML) techniques have demonstrated remarkable potential in this domain, offering accurate and efficient diagnostic tools. Most of the real-life datasets have imbalanced characteristics that hamper the overall performance of the classifiers. Existing data balancing techniques process the whole dataset at a time that sometimes causes overfitting and underfitting. However, the complexity of some ML models, often referred to as "black boxes," raises concerns about their interpretability and clinical applicability. This paper presents a comprehensive study focused on the analysis and interpretability of various ML models for classifying thyroid diseases. In our work, we first applied a new data-balancing mechanism using a clustering technique and then analyzed the performance of different ML algorithms. To address the interpretability challenge, we explored techniques for model explanation and feature importance analysis using eXplainable Artificial Intelligence (XAI) tools globally as well as locally. Finally, the XAI results are validated with the domain experts. Experimental results have shown that our proposed mechanism is efficient in diagnosing thyroid disease and can explain the models effectively. The findings can contribute to bridging the gap between adopting advanced ML techniques and the clinical requirements of transparency and accountability in diagnostic decision-making.
+
+## 2. Dataset Description
+
+The study utilizes clinical and demographic features for thyroid disease classification. The dataset contains patient-related information, medication history, clinical conditions, and thyroid-related laboratory measurements.
+
+### 2.1 Dataset Features
+
+The following 22 variables were identified from the dataset description.
+
+| No. | Feature Name | Feature Type | Description |
+|---:|---|---|---|
+| 1 | Age | Float | Age of the patient |
+| 2 | Sex | Float | Patient's sex (Male or Female) |
+| 3 | on_thyroxine | Float | Whether the patient is taking thyroxine |
+| 4 | query_on_thyroxine | Float | Whether the patient has a query related to thyroxine treatment |
+| 5 | on_antithyroid_medication | Float | Whether the patient takes antithyroid medication |
+| 6 | sick | Float | Whether the patient is sick |
+| 7 | Pregnant | Float | Whether the patient is pregnant |
+| 8 | thyroid_surgery | Float | Whether the patient has undergone thyroid surgery |
+| 9 | I131_treatment | Float | Whether the patient has received I131 treatment |
+| 10 | query_hypothyroid | Float | Whether the patient reports or queries hypothyroidism |
+| 11 | query_hyperthyroid | Float | Whether the patient reports or queries hyperthyroidism |
+| 12 | lithium | Float | Whether the patient has a history of lithium use |
+| 13 | goitre | Float | Whether the patient has a goitre |
+| 14 | tumor | Float | Whether the patient has a tumor |
+| 15 | Unnamed:22 | Float | Unnamed column containing NULL values |
+| 16 | psych | Float | Indicator of a psychological condition |
+| 17 | TSH | Float | Thyroid-stimulating hormone measurement |
+| 18 | T3_measured | Float | Indicates whether the T3 test was performed |
+| 19 | TT4_measured | Float | Indicates whether the TT4 test was performed |
+| 20 | T4U_measured | Float | Indicates whether the T4U test was performed |
+| 21 | FTI_measured | Float | Indicates whether the FTI test was performed |
+| 22 | Outlier_label | Object | Reported thyroid classification label (Yes/No); target definition requires verification |
+
+### 2.2 Feature Categories
+
+The features can be grouped into the following categories:
+
+- **Demographic Features:** Age, Sex
+- **Medication-related Features:** on_thyroxine, query_on_thyroxine, on_antithyroid_medication, I131_treatment, lithium
+- **Medical History:** sick, Pregnant, thyroid_surgery, goitre, tumor, psych
+- **Clinical Query Features:** query_hypothyroid, query_hyperthyroid
+- **Laboratory-related Features:** TSH
+- **Measurement Indicators:** T3_measured, TT4_measured, T4U_measured, FTI_measured
+- **Target Variable:** Outlier_label
+
+## 3. Data Preprocessing
+
+- **Train-Test Split:** 80:20 ratio.
+- **K-means Clustering:** Training data divided into 5 clusters.
+- **Optimal Cluster Selection:** Elbow Method.
+- **Oversampling:** SMOTE.
+- **Undersampling:** ENN and KNN-based methods.
+- **Hybrid Balancing:** SMOTE+ENN and SMOTE+KNN.
+- **Testing Data:** Original testing data kept unchanged.
+
+
+
+
+
+### Model Building (ML Classifiers)
+
+- **Total ML Models:** 9 classifiers.
+- **Cross-Validation:** 5-fold cross-validation.
+- **Models Used:**
+  1. Adaptive Boosting (AdaBoost)
+  2. Decision Tree (DT)
+  3. Extreme Gradient Boosting (XGBoost)
+  4. Extra Tree Classifier (ETC)
+  5. K-Nearest Neighbors (KNN)
+  6. Logistic Regression (LR)
+  7. Multilayer Perceptron (MLP)
+  8. Random Forest (RF)
+  9. Support Vector Machine (SVM)
+
+### Explainable AI (XAI)
+
+- **SHAP:** Used for global and local model interpretability and feature contribution analysis.
+- **Shapash:** Used for interactive visualization of feature importance and individual prediction explanations.
+- **Purpose:** To understand how different features influence model predictions and improve model transparency.
+
+### Domain Expert Survey
+
+- **Medical Experts:** 5 doctors interviewed to select and rank important features.
+- **Medical Students:** Final-year medical students surveyed using a questionnaire.
+- **Feature Rating:** 1–5 scale (5 = more important, 1 = less important).
+- **Purpose:** To incorporate medical domain knowledge into feature importance assessment.
+
+### Ethical Considerations
+
+- Written informed consent obtained from all survey participants.
+
+
+
+
+### Evaluation Metrics
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- AUC (Area Under the Curve)
+- ROC Curve
+- Precision-Recall Curve
+- Confusion Matrix
+
+### Experimental Setup
+
+- **Cross-Validation:** 5-fold cross-validation.
+- **Hyperparameter Tuning:** GridSearchCV.
+- **Train-Test Split:** 80:20.
+- **Testing:** Models evaluated on the original, unchanged testing dataset.
+- **Classifiers:** 9 ML models.
+- **Balancing Comparison:** Proposed methods compared against SMOTE, NearMiss, SMOTE+ENN, and SMOTE+KNN.
+
+### Results and Performance
+
+- **Best Classifier:** XGBoost (XGB).
+- **Best Proposed Balancing Technique:** K-means + SMOTE + ENN.
+- **Alternative Technique:** K-means + SMOTE + KNN.
+- **XGBoost Performance:** The discussion reports 98.84% F1-score and 99.90% AUC for the proposed scheme.
+- **SMOTE+KNN:** XGBoost achieved 98.91% accuracy using this existing balancing technique.
+- **Comparison:** K-means+SMOTE+ENN performed better overall than K-means+SMOTE+KNN.
+- **Other Findings:** Tree-based classifiers generally performed better than statistical and neural-network-based classifiers.
+
+### Explainability Results
+
+- **Best Model Explained:** XGBoost.
+- **XAI Tools:** SHAP and Shapash.
+- **Global Feature Importance:** TSH was identified as the most important feature.
+- **Other Important Features:** Sex, TT4_measured, FTI_measured, on_thyroxine, T3_measured, and T4U_measured.
+- **Global Explainability:** Used to understand overall feature importance and feature contributions.
+- **Local Explainability:** Used to explain individual patient predictions.
+
+### Expert Validation Results
+
+- **Doctor Interviews:** 5 Bangladeshi doctors participated.
+- **Online Survey:** 30 participants responded, representing approximately 30% of over 100 invited participants.
+- **Rating Scale:** 1–5 for feature importance.
+- **Validation:** XAI feature rankings were compared with medical experts' opinions.
+- **Finding:** Most high-ranked features showed agreement between XAI results and expert opinions, although some differences appeared in medium- and low-ranked features.
+
+### Limitations and Future Work
+
+- The study focused on binary thyroid disease classification.
+- The authors proposed evaluating their balancing techniques on multi-label datasets in future research.
+- Distributed learning techniques were suggested for developing a global healthcare model without centralizing data.
+
+### Research Gap / Relevance to My Proposed Research
+
+- The study focuses on traditional ML classifiers rather than self-supervised contrastive learning.
+- It addresses class imbalance through cluster-based hybrid sampling techniques.
+- It uses SHAP and Shapash for global and local explainability.
+- It validates feature importance using medical expert opinions.
+- Its binary classification setting differs from the proposed multiclass thyroid disorder classification.
+- Self-supervised contrastive representation learning and label-efficiency evaluation remain potential directions for further investigation.
+
+
+### Advancing thyroid care: An accurate trustworthy diagnostics system with interpretable AI and hybrid machine learning techniques
+
+**Abstract**
+
+The worldwide prevalence of thyroid disease is on the rise, representing a chronic condition that significantly impacts global mortality rates. Machine learning (ML) approaches have demonstrated potential superiority in mitigating the occurrence of this disease by facilitating early detection and treatment. However, there is a growing demand among stakeholders and patients for reliable and credible explanations of the generated predictions in sensitive medical domains. Hence, we propose an interpretable thyroid classification model to illustrate outcome explanations and investigate the contribution of predictive features by utilizing explainable AI. Two real-time thyroid datasets underwent various preprocessing approaches, addressing data imbalance issues using the Synthetic Minority Over-sampling Technique with Edited Nearest Neighbors (SMOTE-ENN). Subsequently, two hybrid classifiers, namely RDKVT and RDKST, were introduced to train the processed and selected features from Univariate and Information Gain feature selection techniques. Following the training phase, the Shapley Additive Explanation (SHAP) was applied to identify the influential characteristics and corresponding values contributing to the outcomes. The conducted experiments ultimately concluded that the presented RDKST classifier achieved the highest performance, demonstrating an accuracy of 98.98 % when trained on Information Gain selected features. Notably, the features T3 (triiodothyronine), TT4 (total thyroxine), TSH (thyroid-stimulating hormone), FTI (free thyroxine index), and T3_measured significantly influenced the generated outcomes. By balancing classification accuracy and outcome explanation ability, this study aims to enhance the clinical decision-making process and improve patient care.
+
+### Problems Addressed by the Research
+
+1. **Thyroid Classification:** Addressed the need for effective ML-based thyroid disease classification using clinical features.
+
+2. **Class Imbalance:** Addressed the imbalance between affected and unaffected samples through hybrid data balancing techniques.
+
+3. **Prediction Reliability:** Explored multiple ML classifiers and hybrid approaches to improve classification performance.
+
+4. **Black-box Interpretability:** Used explainable AI techniques, including SHAP, to understand feature contributions and model predictions.
+
+5. **Transparent Clinical Decision Support:** Aimed to develop a more interpretable and trustworthy AI-based thyroid diagnostic system.
+
+## Dataset Features and Variable Analysis
+
+The study utilized two thyroid-related datasets collected from public repositories, namely Kaggle and the UCI Machine Learning Repository.
+
+### 1. Dataset Overview
+
+| Dataset | Total Records | Total Features | Negative Cases | Positive Cases |
+|---|---:|---:|---:|---:|
+| Kaggle | 3,772 | 30 | 3,541 | 231 |
+| UCI | 3,163 | 25 | 3,012 | 151 |
+
+Both datasets contain demographic, clinical, medication-related, and thyroid laboratory test information. The target variable represents the thyroid disease classification.
+
+### 2. Dataset Variables
+
+**A. Primary Thyroid Laboratory Features**
+
+These variables contain direct information about thyroid hormone levels and thyroid function.
+
+| Variable | Full Name | Importance |
+|---|---|---|
+| TSH | Thyroid Stimulating Hormone | High |
+| T3 | Triiodothyronine | High |
+| TT4 | Total Thyroxine | High |
+| T4U | Thyroxine Uptake | Medium–High |
+| FTI | Free Thyroxine Index | High |
+| TBG | Thyroxine Binding Globulin | Medium |
+
+**B. Demographic Features**
+
+| Variable | Full Name | Importance |
+|---|---|---|
+| Age | Patient Age | Medium |
+| Sex | Patient Sex | Medium |
+| Pregnant | Pregnancy Status | Conditional |
+| Sick | Other Illness Status | Conditional |
+
+**C. Medication and Medical History Features**
+
+| Variable | Full Name | Importance |
+|---|---|---|
+| On-T | On Thyroxine Medication | Medium–High |
+| QOT | Query on Thyroxine | Conditional |
+| OAM | On Antithyroid Medication | Medium–High |
+| Lithium | Lithium Medication | Conditional |
+| TS | Thyroid Surgery History | Conditional |
+| I131-T | Iodine-131 Treatment History | Conditional |
+| Goiter | Goiter Indicator | Medium |
+| Tumor | Tumor Indicator | Conditional |
+| Hypopituitary | Hypopituitary Condition | Conditional |
+| Psych | Psychiatric Condition | Conditional |
+
+**D. Laboratory Measurement Indicators**
+
+These variables indicate whether a particular laboratory test was performed.
+
+| Variable | Full Name | Importance |
+|---|---|---|
+| TSH-M | TSH Measured | Medium |
+| T3-M | T3 Measured | Medium–High |
+| TT4-M | Total T4 Measured | Medium |
+| T4U-M | T4U Measured | Medium |
+| FTI-M | FTI Measured | Medium |
+| TBG-M | TBG Measured | Medium |
+
+**E. Additional Variables**
+
+| Variable | Full Name | Importance |
+|---|---|---|
+| Referral Source (RS) | Source of Patient Referral | Low / To be evaluated |
+| Class | Thyroid Disease Target Label | Target Variable (Y) |
+
+*Note: The Kaggle dataset contains 30 features, whereas the UCI dataset contains 25 clinical and laboratory features. Some variables are not present in both datasets.*
+
+### 3. Most Important Variables for Model Development
+
+Based on the clinical relevance of thyroid biomarkers and the feature-importance findings reported in related literature, the following variables are recommended as initial high-priority candidates:
+
+1. TSH
+2. T3
+3. TT4
+4. FTI
+5. T4U
+6. TBG
+7. Age
+8. Sex
+9. On-T
+10. OAM
+11. T3-M
+12. TSH-M
+
+These features can serve as an initial candidate set for thyroid disorder classification. Their actual predictive importance must be determined through feature selection and explainability experiments on the study dataset.
+
+### 4. Recommended Feature Selection Techniques
+
+The following methods can be investigated:
+
+- Information Gain: To identify features with high information value regarding the target variable.
+- Mutual Information: To measure the statistical dependency between input features and thyroid disease labels.
+- Random Forest Feature Importance: To rank features according to their contribution to classification.
+- SHAP (SHapley Additive exPlanations): To explain global and individual prediction contributions.
+
+### 5. Important Dataset Limitation
+
+The datasets described in this study primarily use binary target labels:
+
+- Negative: No thyroid disease.
+- Positive: Thyroid disease present.
+
+Therefore, these datasets cannot automatically support multiclass classification of Normal, Hypothyroidism, Hyperthyroidism, Subclinical Hypothyroidism, and Subclinical Hyperthyroidism.
+
+For multiclass thyroid disorder classification, a dataset containing reliable individual diagnostic labels is required. The target labels must not be artificially inferred from hormone measurements without clinically validated diagnostic criteria.
+
+### 6. Relevance to the Proposed Research
+
+These datasets provide useful clinical and laboratory features for developing thyroid disease prediction models. The proposed research can investigate self-supervised contrastive representation learning, limited-label fine-tuning, multiclass classification, and SHAP-based explainability.
+
+A systematic comparison between full-feature and selected-feature models can also help determine whether a smaller set of clinical variables can maintain classification performance while improving model interpretability.
+
+### Feature Selection Analysis
+
+The study applied two feature selection techniques, Univariate Statistical Selection (UVS) and Information Gain Selection (IGS), to identify the most informative variables in the Kaggle and UCI thyroid datasets.
+
+For the Kaggle dataset, T3 achieved the highest ranking under both UVS and IGS, followed by Age and TT4. Other relevant features included FTI, TSH, T3 measurement status, and thyroxine medication status.
+
+For the UCI dataset, TT4 achieved the highest UVS score, whereas FTI obtained the highest IGS score. TSH, T3, and T4U were also consistently identified as important features.
+
+The findings indicate that T3, TT4, TSH, and FTI are recurring high-priority features across both datasets. However, the relative importance of individual features varies depending on the dataset and feature selection technique.
+
+These findings suggest that thyroid laboratory measurements, particularly T3, TT4, TSH, and FTI, may provide valuable information for thyroid disease classification. They can be considered candidate features for further evaluation in the proposed research.
+
+**Research Implication:** The proposed study can investigate whether self-supervised contrastive learning improves classification performance when using all available clinical features compared with a selected subset of highly informative features.
+
+## Selected Variables Based on Feature Selection
+
+Based on the feature selection results obtained from the Kaggle and UCI thyroid datasets using UVS and Information Gain Selection (IGS), the following 12 variables were identified as important candidate features for thyroid disorder classification.
+
+| No. | Variable | Description |
+|---:|---|---|
+| 1 | T3 | Triiodothyronine hormone level |
+| 2 | TT4 | Total Thyroxine hormone level |
+| 3 | TSH | Thyroid-Stimulating Hormone level |
+| 4 | FTI | Free Thyroxine Index |
+| 5 | T4U | Thyroxine Uptake |
+| 6 | Age | Patient's age |
+| 7 | Sex | Patient's sex |
+| 8 | T3-M | Indicates whether the T3 measurement is available |
+| 9 | TSH-M | Indicates whether the TSH measurement is available |
+| 10 | TT4-M | Indicates whether the TT4 measurement is available |
+| 11 | On-T | Indicates whether the patient is receiving thyroid medication |
+| 12 | Psych | Indicates a history or presence of a psychological condition |
+
+These 12 variables will be considered candidate input features for the proposed classification model. Their effectiveness will be evaluated experimentally by comparing model performance using the selected feature set against the full feature set.
+
+**Note:** The selected variables are based on the reported feature-selection scores. Their final inclusion will depend on data availability, preprocessing requirements, and experimental validation. The target variable (class label) will be kept separate from the input features.
+
+
+:::writing{variant="document" id="58321"}
+### Machine Learning Models and Ensemble Techniques
+
+The study initially employed three traditional machine learning classifiers: Random Forest (RF), Decision Tree (DT), and K-Nearest Neighbors (KNN). GridSearchCV was applied to optimize the hyperparameters of these classifiers through cross-validation. Subsequently, two hybrid ensemble classifiers, RDKVT and RDKST, were developed by combining the three baseline classifiers using Voting and Stacking techniques, respectively. The Voting approach combines predictions from multiple classifiers to determine the final output, whereas the Stacking approach utilizes a meta-classifier to learn from the predictions of the base models. This experimental design enables the comparison of individual machine learning classifiers with hybrid ensemble approaches for thyroid disease classification.
+:::
+
+
+
+
+
+### Title: A Transparent AI-Driven Multiclass Decision Support System for Thyroid Risk Prediction Using Machine Learning and Deep Learning Approaches
+
+## Abstract: 
+	
+Early and accurate diagnosis of thyroid disorders is essential due to their prevalence and health impact. To enhance interpretability in clinical settings, we propose a comprehensive workflow for transparent thyroid disease prediction using a multiclass classification problem with five diagnostic categories. A dataset of 9172 samples with 31 features was used to train various machine and deep learning models. A dual-layered framework combining Feature Selection (ETC, MI, RFE) and Explainable AI (SHAP, LIME) improved performance and transparency. Gradient Boosting achieved the highest accuracy (0.97). SHAP explained global feature influence, while LIME clarified individual predictions. Our approach supports interpretable, reliable AI-based diagnostic tools for thyroid disorder classification.
+
+
+1. Problems Addressed
+- Difficulty in thyroid disorder differentiation: Similar or
+  subtle hormone-level variations can make it difficult to distinguish
+  thyroid conditions and may contribute to misdiagnosis.
+- Black-box ML predictions: High-performing models may not clearly
+  explain why a particular diagnosis is predicted.
+- Limited multiclass analysis in earlier studies: Many related
+  studies focused on binary or limited-class thyroid prediction rather
+  than distinguishing multiple diagnostic categories.
+- Irrelevant or less useful features: Not all dataset variables
+  contribute equally; feature selection was used to identify
+  influential biomarkers and reduce dimensionality.
+- Class imbalance: The dataset contained many more normal cases
+  than several disease categories.
+2. Dataset Description
+- Source: Kaggle -- Thyroid Disease Dataset.
+- Dataset size: Reported as 9,172 samples and 31 features. The
+  preprocessing section also mentions 9,173 records; this discrepancy
+  should be checked against the original dataset.
+- Feature types: Boolean, integer, float, and string.
+- Main clinical features: Age, sex, TSH, T3, TT4, T4U, FTI, TBG,
+  and their corresponding measurement indicators.
+- Other features: Medication status, pregnancy, thyroid surgery,
+  I131 treatment, goitre, tumor, hypopituitary, psychological
+  condition, referral source, and patient ID.
+- Target: Thyroid diagnostic category.
+Five Target Classes Used
+The authors retained five target classes for the multiclass experiment:
+1. Normal thyroid function
+2. Primary hypothyroidism
+3. Compensated hypothyroidism
+4. Increased binding protein
+5. Non-thyroidal illness syndrome (NTIS)
+Important: These are the five classes used in the reported
+classification experiment. The original dataset contains additional
+diagnostic subcategories, but the authors filtered the target classes
+for their experiment.
+3. Data Preprocessing
+- Class filtering: Retained selected target categories with
+  sufficient representation.
+- Class balancing: Random undersampling was applied to the
+  dominant normal class, reducing it to 400 samples.
+- Missing values: Missing values were handled during
+  preprocessing; the exact imputation strategy should be checked in
+  the implementation details.
+- Categorical encoding: Label Encoding.
+- Numerical scaling: StandardScaler.
+- Feature scaling: Numerical variables were
+  standardized/normalized before model training.
+- Final dataset: 1,774 samples after class filtering and balancing
+  (as reported by the authors).
+- Train-test split: 80:20 ratio.
+4. Feature Selection
+Three feature selection techniques were evaluated:
+  Method                  Type                    Configuration /
+Selected Features
+  Extra Trees Classifier  Embedded                200 estimators, max
+(ETC)                                           depth 20; selected
+features with
+importance score >
+0.015; 11 features
+
+  Mutual Information (MI) Filter                  SelectKBest with
+mutual_info_classif;
+top 10 features
+Recursive Feature       Wrapper                 Logistic Regression as
+Elimination (RFE)                               base estimator; top 10
+features
+- Purpose: Reduce dimensionality, remove less informative
+  variables, and improve interpretability.
+- Comparison: Models were evaluated using both the original
+  feature set and selected feature subsets.
+- Observation: Feature selection did not improve every model; its
+  effect varied across classifiers and methods.
+5. Machine Learning Models
+Six traditional ML models were evaluated:
+1. Random Forest (RF)
+2. Logistic Regression (LR)
+3. Support Vector Machine (SVM)
+4. AdaBoost (ADA)
+5. Gradient Boosting Machine (GBM)
+6. Multilayer Perceptron (MLP)
+   - Hyperparameter tuning: GridSearchCV.
+   - Tuning evaluation: Cross-validation; weighted F1-score was used
+     for selecting parameters.
+   - Main tuned parameters: Solver and regularization for LR; kernel
+     and C for SVM; number of estimators and tree depth for RF/GB;
+     learning rate and estimators for AdaBoost; hidden-layer
+     configuration for MLP.
+6. Deep Learning Models
+Four DL architectures were evaluated:
+1. Deep Neural Network (DNN)
+2. Long Short-Term Memory (LSTM)
+3. Convolutional Neural Network (CNN)
+4. Hybrid CNN-LSTM
+   - Optimizer: Adam.
+   - Loss function: Categorical cross-entropy.
+   - Batch size: 16.
+   - Training duration: More than 100 epochs.
+   - Tuning: Manual/empirical selection of network configurations,
+     layers, neurons, filters, and dropout.
+7. Explainable AI (XAI)
+Two post-hoc XAI methods were used with the Gradient Boosting model:
+- SHAP: Used for global, class-wise feature contribution analysis
+  through beeswarm plots.
+- LIME: Used for local explanations of individual patient
+  predictions.
+- Purpose: Explain which clinical features influence a prediction
+  and how their influence differs across diagnostic classes.
+Important Features Highlighted
+- TSH
+- T3
+- TT4
+- T4U
+- FTI
+- Age
+- Referral source
+- Thyroxine treatment status
+Class-wise observations: - Primary hypothyroidism: Higher TSH and
+lower TT4, T3, and FTI contributed toward this prediction. - Compensated
+hypothyroidism: TSH was a major contributor. - Increased binding
+protein: T4U, T3, TT4, and TSH were influential. - Non-thyroidal illness
+syndrome: Low T3 was highlighted as an important predictor. - Normal
+class: T3, T4U, and TSH showed notable contributions.
+8. Evaluation Metrics and Experimental Results
+- Metrics: Accuracy, precision, recall, F1-score, confusion
+  matrix, and bootstrapped 95% confidence intervals.
+- Original feature set -- best ML test accuracy:
+  - Random Forest: 97.75%
+  - Gradient Boosting: 97.75%
+- Original feature set -- other ML results:
+  - MLP: 94.08%
+  - SVM: 93.24%
+  - Logistic Regression: 92.11%
+  - AdaBoost: 75.21%
+- Feature selection results:
+  - RF with RFE: 97.5% test accuracy.
+  - RF with ETC: 97.5% test accuracy.
+  - Gradient Boosting with ETC: 97.5% test accuracy.
+  - MLP with RFE: 96.1% test accuracy.
+- Deep learning -- original feature set:
+  - CNN-LSTM: 94.93% (Table 6).
+  - DNN: 94.93% (Table 6).
+  - CNN: 94.37%.
+  - LSTM: 91.27%.
+- Deep learning after feature selection: DNN remained relatively
+  stable, while CNN, LSTM, and CNN-LSTM performance declined under
+  some feature-selection methods.
+- Overall reported best model: Gradient Boosting, with
+  approximately 97% accuracy in the abstract; the detailed
+  original-feature results table reports 97.75%.
+9. Main Findings
+- Gradient Boosting and Random Forest achieved the strongest results
+  among the traditional ML models.
+- Feature selection affected different classifiers differently; it did
+  not consistently improve accuracy.
+- ETC was used to rank global feature importance and select 11
+  features.
+- DNN was comparatively resilient to feature reduction.
+- SHAP provided global/class-wise explanations, while LIME explained
+  individual predictions.
+- The authors report that an endocrinologist considered the
+  explanations understandable and clinically relevant.
+10. Problems Addressed -- Summary
+1. Multiclass thyroid prediction: Classified five thyroid-related
+   diagnostic categories instead of limiting the task to a simple
+   binary outcome.
+2. Class imbalance: Reduced the dominant normal class through
+   random undersampling.
+3. Feature relevance: Compared ETC, MI, and RFE to select
+   informative clinical variables.
+4. Model performance comparison: Evaluated multiple ML and DL
+   models using a common dataset and experimental setup.
+5. Black-box interpretability: Used SHAP and LIME to explain global
+   feature influence and individual patient predictions.
+11. Limitations / Points to Verify
+- The study uses a Kaggle dataset; external hospital validation or
+  multicenter validation is not reported in the described experiments.
+- Random undersampling removes many normal-class records, which may
+  discard useful information.
+- The dataset size is inconsistent in the paper: 9,172 samples in the
+  abstract and dataset description versus 9,173 in the preprocessing
+  discussion.
+- The paper reports five selected classes, but the class-selection
+  description and class-distribution table should be checked carefully
+  when reproducing the experiment.
+- The exact missing-value imputation procedure is not clearly
+  specified in the extracted preprocessing description.
+- The reported highest accuracy is rounded to 0.97 in the abstract,
+  while the detailed table gives 0.9775 for RF and GB using the
+  original feature set.
+- The reported class-wise XAI findings are model explanations, not
+  proof of causal clinical relationships.
+- No self-supervised contrastive learning or label-efficiency
+  experiment is reported.
+12. Relevance to My Proposed Research
+- Shared aspects: Thyroid multiclass classification,
+  clinical/tabular features, feature selection, and SHAP-based
+  interpretability.
+- Different learning strategy: This paper uses supervised ML and
+  DL models; the proposed research investigates self-supervised
+  contrastive learning.
+- Potential research direction: Evaluate whether contrastive
+  pretraining can improve classification when only a small proportion
+  of patient records have labels.
+- Explainability: SHAP can be retained to explain the final
+  classifier, while label-efficiency experiments can compare
+  performance at different labeled-data proportions.
+- Research distinction: The proposed work should clearly define
+  clinically valid multiclass labels and evaluate label efficiency
+  rather than claiming novelty from multiclass classification or SHAP
+  alone.
+13. Source
+Ouartani, S., & Taleb, N. (2025). A Transparent AI-Driven Multiclass
+Decision Support System for Thyroid Risk Prediction Using Machine
+Learning and Deep Learning Approaches. Foundations of Computing and
+Decision Sciences, 50(4), 473--509.
+
+DOI: https://doi.org/10.2478/fcds-2025-0019
+
+Full text:
+https://reference-global.com/download/article/10.2478/fcds-2025-0019.pdf
+
+
+
+
+1. Title
+Explainable Machine Learning With Hybrid Feature Selection for Thyroid
+Disease Classification: A Case Study in Bangladesh
+- Authors: Md. Minhajul Abedin, Arka Chakraborty, Sawrav Das,
+  Manoshi Das Turjo, Aditta Chowdhury, and Mahdy Rahman Chowdhury.
+- Journal: Engineering Reports
+- Year: 2026
+- DOI: https://doi.org/10.1002/eng2.70980
+- First Published: 27 July 2026
+- Study Location: National Institute of Nuclear Medicine and
+  Allied Sciences (NINMAS), Dhaka, Bangladesh.
+2. Abstract
+The study proposes an explainable machine learning framework for
+multiclass thyroid disease classification using real clinical records
+collected from NINMAS, Dhaka, Bangladesh. The dataset contains 348
+patient records representing five thyroid diagnostic categories:
+euthyroid, clinical hyperthyroid, subclinical hyperthyroid, clinical
+hypothyroid, and subclinical hypothyroid.
+
+The authors investigate exploratory data analysis, feature engineering,
+conventional and ensemble machine learning models, and a hybrid feature
+selection method combining Variance Threshold (VT) and Mutual
+Information (MI). The dataset is divided into 70% training and 30%
+testing subsets, with 10-fold stratified cross-validation applied to the
+training data.
+
+In the full-feature baseline, CatBoost and Bagging Ensemble achieve
+96.15% test accuracy, with a macro-F1 score of 94.90% and weighted-F1
+score of 96.09%. The VT--MI feature selection approach reduces the
+feature set while preserving the Bagging Ensemble's reported
+performance. SHAP and LIME are used to explain model predictions,
+identifying TSH and FT4 as the most influential biomarkers.
+
+The study is limited by its relatively small, single-center dataset and
+therefore recommends external validation using larger, multicenter
+clinical datasets.
+3. Problems Addressed by the Research
+1. Limited real-world thyroid datasets: Many previous studies
+   relied on public benchmark datasets such as UCI and Kaggle, which
+   may not fully represent local clinical populations. This study uses
+   patient records collected from a medical institute in Bangladesh.
+2. Limited multiclass thyroid classification: Several earlier
+   studies focused on binary or three-class classification. This study
+   classifies five thyroid diagnostic categories, including clinical
+   and subclinical conditions.
+3. Irrelevant and redundant features: Using every available feature
+   can increase model complexity and reduce interpretability. The
+   authors introduce a hybrid feature selection method combining
+   Variance Threshold and Mutual Information.
+4. Class imbalance: The dataset contains substantially more
+   euthyroid cases than some disease categories. SMOTE is applied to
+   training folds to address this imbalance.
+5. Data leakage and unreliable evaluation: The study uses
+   patient-disjoint splitting and places preprocessing, feature
+   selection, and SMOTE within the training pipeline to reduce leakage
+   from validation and test data.
+6. Black-box ML predictions: SHAP and LIME are used to explain
+   global feature importance and individual patient predictions.
+7. Insufficient reliability assessment: In addition to
+   classification metrics, the study examines learning curves,
+   bootstrap confidence intervals, and probability calibration.
+4. Dataset Description
+- Dataset Source: National Institute of Nuclear Medicine and
+  Allied Sciences (NINMAS), Dhaka, Bangladesh.
+- Collection Period: October--December 2024.
+- Total Records: 348 patient records.
+- Original Attributes: Reported as 29 attributes.
+- Target Classes: 5.
+- Data Type: Clinical, demographic, symptom-related,
+  medication-related, and thyroid laboratory data.
+- Data Access: Not publicly available due to privacy and
+  institutional restrictions; available from the corresponding author
+  on reasonable request.
+4.1 Class Distribution
+No. Thyroid Class                Number of Patients
+
+  1 Euthyroid                                   217
+  2 Clinical Hyperthyroid                        51
+  3 Subclinical Hyperthyroid                     33
+  4 Clinical Hypothyroid                         28
+  5 Subclinical Hypothyroid                      19
+    **Total**                               **348**
+4.2 Main Dataset Features
+The paper's feature table includes the following variables:
+  Category                            Features
+  Demographic                         Age, Age Criteria, Sex
+
+  Medication and Treatment            On_Thyroxine, Query_On_Thyroxine,
+On_Anti-Thyroid Medication, Thyroid
+Surgery
+
+  Symptoms and Physical Conditions    School/Job Performance Issue,
+Tremor Issue, Bowel, Weight, Skin
+Problem, Eye-sign, Appetite
+Problem, Memory Problem, Sleep
+Disorder
+
+  Medical History                     Pregnant, M/H Problem,
+Query_Hypothyroid,
+Query_Hyperthyroid, Goiter,
+Psychological Issue
+
+  Laboratory Measurements             TSH Value, FT3 Value, FT4 Value
+
+  Measurement Indicators              TSH_measured, FT3_measured,
+FT4_measured
+
+  Diagnosis-related fields            Provisional Diagnosis, Final
+Diagnosis
+Identifier                          Patient Serial ID
+Target Variable: Final Diagnosis.
+
+Important leakage prevention: Provisional Diagnosis was excluded
+from the predictive feature set because it represents prior clinical
+inference. Patient Serial ID was used only for patient-level grouping
+and was not used as a model input.
+5. Data Preprocessing
+- EDA: Examined missing values, class distribution, feature types,
+  outliers, numerical distributions, and feature relationships.
+- Train-Test Split: 70:30 ratio.
+- Patient-level Splitting: Group splitting based on patient serial
+  ID to avoid patient-level data leakage.
+- Training Records: 244.
+- Testing Records: 104.
+- Numerical Missing Values: KNN imputation (k = 4), using
+  distance-weighted averaging.
+- Categorical Missing Values: Most-frequent-category (mode)
+  imputation.
+- Categorical Encoding: One-Hot Encoding.
+- Numerical Scaling: StandardScaler / z-score normalization.
+- Class Balancing: SMOTE, applied only to training folds.
+- SMOTE Neighbors: k = 2.
+- Leakage Prevention: Imputation, encoding, scaling, feature
+  selection, SMOTE, and model training were performed within the
+  training pipeline. The independent test set was kept isolated.
+6. Feature Selection
+The study proposed a hybrid two-stage feature selection method called
+VT--MI.
+6.1 Variance Threshold (VT)
+- Removes features with very low variance.
+- Features with variance below 0.005 were excluded.
+- Purpose: Remove nearly constant or minimally informative variables.
+6.2 Mutual Information (MI)
+- Applied after Variance Threshold.
+- Measures the statistical dependency between each feature and the
+  target class.
+- Can capture both linear and nonlinear relationships.
+- The top 15 features were retained.
+6.3 Feature Selection Summary
+  Stage     Method               Configuration
+  Stage 1   Variance Threshold   Threshold = 0.005
+Stage 2   Mutual Information   Select top 15 features
+Final     Hybrid VT--MI        15 selected features
+- Feature selection was performed only on training data within each
+  cross-validation fold.
+- The selected features included important thyroid biomarkers such as
+  TSH, FT3, and FT4, along with symptom-related and medical-history
+  variables.
+- The paper does not provide a complete ranked list of all 15 selected
+  features in the main textual description.
+7. Machine Learning Models
+The study evaluated 12 supervised ML classifiers and ensemble
+approaches:
+1. Logistic Regression (LR)
+2. Support Vector Machine (SVM)
+3. Naïve Bayes (NB)
+4. K-Nearest Neighbors (KNN)
+5. Decision Tree (DT)
+6. Random Forest (RF)
+7. AdaBoost
+8. Bagging Ensemble
+9. XGBoost
+10. CatBoost
+11. Voting Ensemble
+12. Stacked Ensemble
+7.1 Hyperparameter Optimization
+- Technique: GridSearchCV.
+- Validation: Stratified cross-validation on training data.
+- Examples of Tuned Parameters:
+  - Decision Tree: criterion, max_depth, min_samples_leaf,
+    min_samples_split.
+  - Logistic Regression: C, max_iter, penalty.
+  - KNN: n_neighbors.
+  - SVM: C and kernel.
+  - Random Forest: n_estimators, max_depth, min_samples_split.
+  - XGBoost: n_estimators, max_depth, learning_rate.
+  - CatBoost: iterations, depth, learning_rate.
+  - Bagging: base estimator and number of estimators.
+7.2 Ensemble Approaches
+- Bagging Ensemble: Decision Tree was used as the base estimator.
+- Voting Ensemble: Soft voting using Logistic Regression, SVM, and
+  Decision Tree.
+- Stacked Ensemble: Logistic Regression, SVM, and Decision Tree as
+  base learners, with Decision Tree as the final estimator.
+8. Cross-Validation and Experimental Setup
+- Train-Test Split: 70% training and 30% testing.
+- Cross-Validation: 10-fold stratified cross-validation on the
+  training set.
+- Patient Separation: Patient-disjoint grouping based on unique
+  patient serial ID.
+- Experiment A: Model training using the full feature set.
+- Experiment B: Model training using the selected VT--MI feature
+  set.
+- Class Balancing: SMOTE applied only within training folds.
+- Final Evaluation: Independent hold-out test set.
+- Purpose: Compare the effect of feature selection and assess
+  model generalization while reducing data leakage.
+9. Evaluation Metrics
+The study used:
+- Accuracy
+- Precision
+- Recall
+- Macro-F1 Score
+- Weighted-F1 Score
+- Confusion Matrix
+- ROC-AUC
+- Cohen's Kappa
+- Matthews Correlation Coefficient (MCC)
+- Cross-validation mean and standard deviation
+- Bootstrap 95% confidence intervals
+- Brier Score and Expected Calibration Error (ECE)
+10. Explainable AI (XAI)
+Two XAI techniques were applied to interpret the best-performing Bagging
+Ensemble model.
+10.1 SHAP
+- Used for global feature importance and feature contribution
+  analysis.
+- Beeswarm plots were used to visualize the direction and magnitude of
+  feature contributions.
+- Identified TSH and FT4 as the two most influential biomarkers.
+- Age and symptom-based features had comparatively lower, but
+  non-negligible, contributions.
+10.2 LIME
+- Used for local explanations of individual patient predictions.
+- Explained how features contributed to a specific patient's predicted
+  thyroid class.
+- Elevated TSH was a major contributor to hypothyroid predictions.
+- FT4 and TSH showed class-dependent contributions in hyperthyroid
+  predictions.
+- Some subclinical or borderline cases remained difficult to
+  distinguish.
+10.3 SHAP--LIME Comparison
+- Both methods identified TSH and FT4 as dominant features.
+- Reported global agreement: Spearman correlation ρ = 0.64.
+- Reported p-value: 1.02 × 10⁻².
+- SHAP was used to understand overall model behavior, while LIME was
+  used for patient-specific explanations.
+- Differences between the explanations were acknowledged; explanation
+  values were not treated as definitive clinical rules.
+11. Experimental Results
+11.1 Results Without Feature Selection
+  Model                   Test Accuracy
+  CatBoost                       96.15%
+Bagging Ensemble               96.15%
+Random Forest                  95.19%
+Decision Tree                  94.23%
+XGBoost                        94.23%
+Voting Ensemble                93.27%
+SVM                            91.35%
+Stacked Ensemble               90.38%
+Logistic Regression            87.50%
+AdaBoost                       86.54%
+Naïve Bayes                    85.58%
+KNN                            82.69%
+11.2 Results With VT--MI Feature Selection
+  Model                   Test Accuracy   Macro-F1
+  Bagging Ensemble               96.15%     94.90%
+Random Forest                  96.15%     92.83%
+Decision Tree                  95.19%     93.38%
+AdaBoost                       95.19%     93.88%
+CatBoost                       95.19%     91.18%
+XGBoost                        94.23%     89.71%
+Voting Ensemble                93.27%     87.66%
+Logistic Regression            91.35%     86.69%
+Stacked Ensemble               89.42%     83.43%
+SVM                            85.58%     77.30%
+Naïve Bayes                    81.73%     77.55%
+KNN                            80.77%     76.29%
+11.3 Best Reported Performance
+- Full-feature baseline: CatBoost and Bagging Ensemble both
+  achieved 96.15% test accuracy.
+- VT--MI feature selection: Bagging Ensemble retained 96.15% test
+  accuracy.
+- Macro-F1: 94.90%.
+- Weighted-F1: 96.09%.
+- Cohen's Kappa: 93.29%.
+- MCC: 93.37%.
+- Best internal cross-validation accuracy: Random Forest, 96.72%.
+11.4 Robustness and Calibration
+- Learning curves were used to examine overfitting.
+- Bootstrap analysis reported mean accuracy of 96.12% with a 95%
+  confidence interval of 92.3%--99.0%.
+- Bootstrap macro-F1 was 94.59% with a 95% confidence interval of
+  88.7%--99.1%.
+- Calibration curves and Brier Score / Expected Calibration Error were
+  used to assess prediction reliability.
+- External validation was still recommended before clinical
+  deployment.
+12. Main Findings
+1. The study demonstrated five-class thyroid disease classification
+   using locally collected Bangladeshi clinical data.
+2. CatBoost and Bagging Ensemble achieved the highest test accuracy of
+   96.15% using the full feature set.
+3. VT--MI feature selection reduced the feature set to 15 variables
+   while preserving the Bagging Ensemble's 96.15% test accuracy.
+4. TSH and FT4 were identified as the most influential biomarkers by
+   SHAP and LIME.
+5. Patient-disjoint splitting and training-fold-only preprocessing and
+   SMOTE were used to reduce data leakage.
+6. Learning curves, bootstrap confidence intervals, and calibration
+   analysis provided additional reliability assessment.
+7. Subclinical and borderline thyroid cases remained more difficult to
+   classify than clearer clinical cases.
+13. Problems Solved by the Research
+  Research Problem                    Approach Used
+  Limited local clinical data in      Collected real patient records from
+previous studies                    NINMAS, Dhaka
+
+  Limited binary or three-class       Classified five thyroid diagnostic
+classification                      categories
+
+  Redundant or low-information        Hybrid Variance Threshold + Mutual
+features                            Information
+
+  Imbalanced classes                  SMOTE within training folds
+
+  Data leakage risk                   Patient-disjoint split and
+leakage-safe ML pipeline
+
+  Black-box predictions               SHAP and LIME
+Uncertain model reliability         Cross-validation, bootstrap
+confidence intervals, learning
+curves, and calibration analysis
+14. Limitations
+- Small Dataset: Only 348 patient records were used.
+- Single-center Data: Data were collected from NINMAS, limiting
+  generalizability to other hospitals and populations.
+- Class Imbalance: Euthyroid cases (217) substantially outnumbered
+  subclinical hypothyroid cases (19).
+- Subclinical Classification: Borderline and subclinical cases
+  were more difficult to distinguish, and at least one subclinical
+  hypothyroid instance was misclassified as euthyroid.
+- No External Validation: The study used an internal hold-out test
+  set; independent multicenter validation remains necessary.
+- Data Availability: The clinical dataset is not publicly
+  available because of privacy and institutional restrictions.
+- Clinical Deployment: The authors describe the framework as
+  preliminary and internally validated, not as a ready-to-deploy
+  diagnostic system.
+15. Future Work
+- Collect larger datasets from multiple hospitals and diagnostic
+  centers in Bangladesh.
+- Perform external validation using independent clinical datasets.
+- Explore privacy-preserving federated learning across healthcare
+  institutions.
+- Include additional clinical variables and longitudinal patient
+  records.
+- Improve reliability for borderline and subclinical thyroid cases.
+16. Relevance to My Proposed Research
+Similarities
+- Both studies focus on thyroid disorder classification.
+- Both consider multiclass thyroid diagnosis.
+- Both use clinical/tabular patient data.
+- Both include explainability as an important research objective.
+- Both consider TSH and other thyroid hormone measurements as
+  important clinical features.
+Differences
+  Research Component      This Paper              My Proposed Research
+  Learning approach       Supervised ML and       Self-supervised
+ensemble learning       contrastive learning
+
+  Dataset                 348 real clinical       Dataset to be finalized
+records from NINMAS     
+
+  Classification          Five thyroid classes    Multiclass thyroid
+classification
+
+  Feature selection       VT--MI                  To be determined
+experimentally
+
+  Class balancing         SMOTE                   To be determined based
+on dataset
+
+  Explainability          SHAP and LIME           SHAP
+Main research focus     Clinical multiclass     Label-efficient
+prediction, feature     representation
+selection, leakage      learning, multiclass
+control, and            prediction, and
+explainability          explainability
+Potential Research Gap for My Work
+- The study uses supervised ML models and does not investigate
+  self-supervised contrastive pretraining.
+- It does not report experiments comparing performance at different
+  labeled-data proportions.
+- Its dataset is small and single-center, so the proposed research
+  should avoid claiming multicenter generalization unless independent
+  center data are obtained.
+- A possible extension is to investigate whether contrastive
+  pretraining improves thyroid classification when only a limited
+  proportion of patient labels is available.
+- The proposed work should compare its label-efficiency performance
+  against supervised baselines and use clinically valid diagnostic
+  labels.
+17. Source
+Abedin, M. M., Chakraborty, A., Das, S., Turjo, M. D., Chowdhury, A., &
+Chowdhury, M. R. (2026). Explainable Machine Learning With Hybrid
+Feature Selection for Thyroid Disease Classification: A Case Study in
+Bangladesh. Engineering Reports.
+- DOI: https://doi.org/10.1002/eng2.70980
+- Publisher page:
+  https://onlinelibrary.wiley.com/doi/10.1002/eng2.70980
+- Data source: National Institute of Nuclear Medicine and Allied
+  Sciences (NINMAS), Dhaka, Bangladesh.
